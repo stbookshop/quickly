@@ -4028,6 +4028,22 @@ function renderSheet(){
 }
 
 
+// Long names wrap onto a second line; the font only shrinks if even two lines don't fit.
+function fitNameTwoLines(els, startSize){
+  els.forEach(el=>{
+    let size = startSize;
+    el.style.whiteSpace = 'normal';
+    el.style.overflow = 'visible';
+    el.style.textOverflow = 'clip';
+    el.style.overflowWrap = 'anywhere';
+    el.style.lineHeight = '1.25';
+    const tooTall = ()=> el.offsetHeight > size * 1.25 * 2 + 3;
+    while(tooTall() && size > 7){
+      size -= 0.5;
+      el.style.fontSize = size + 'px';
+    }
+  });
+}
 function lbl(x){ return String(x).replace(/\s*[:：]\s*$/,''); }
 function renderClassicEmptySheet(){
   const sheet = document.getElementById('sheet');
@@ -4157,15 +4173,15 @@ function renderCuteSheet(template){
     </div>`;
   }
   sheet.innerHTML = html;
-  sheet.querySelectorAll('.name-val, .school-val').forEach(el=>{
+  sheet.querySelectorAll('.school-val').forEach(el=>{
     let size = s.fontSize;
     el.style.whiteSpace = 'nowrap';
-    const minSize = el.classList.contains('school-val') ? 6 : 7;
-    while(el.scrollWidth > el.clientWidth && size > minSize){
+    while(el.scrollWidth > el.clientWidth && size > 6){
       size -= 0.5;
       el.style.fontSize = size + 'px';
     }
   });
+  fitNameTwoLines(sheet.querySelectorAll('.name-val'), s.fontSize);
   sheet.querySelectorAll('.tag-lang-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const idx = parseInt(btn.dataset.idx);
@@ -4779,14 +4795,7 @@ function renderClassicSheet(){
       el.style.fontSize = size + 'px';
     }
   });
-  sheet.querySelectorAll('.name-val').forEach(el=>{
-    let size = lineSize;
-    el.style.whiteSpace = 'nowrap';
-    while(el.scrollWidth > el.clientWidth && size > 7){
-      size -= 1;
-      el.style.fontSize = size + 'px';
-    }
-  });
+  fitNameTwoLines(sheet.querySelectorAll('.name-val'), lineSize);
   sheet.querySelectorAll('.tag-lang-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const idx = parseInt(btn.dataset.idx);
