@@ -144,10 +144,13 @@
   }
   .classic-fields{
     flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
+    display:grid;
+    grid-template-columns:max-content max-content minmax(0,1fr);
+    align-content:center;
+    align-items:baseline;
+    column-gap:6px; row-gap:7px;
   }
+  .classic-fields .classic-line{ display:contents; }
   .classic-inner-border{
     position:absolute; inset:5px; border:1.5px solid #222; border-radius:2px;
     pointer-events:none; z-index:3;
@@ -612,12 +615,16 @@
   .tag-fields{
     position:relative;
     padding:10px 14px 10px 6px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:6px;
+    display:grid;
+    grid-template-columns:max-content max-content minmax(0,1fr);
+    align-content:center;
+    align-items:baseline;
+    column-gap:4px; row-gap:6px;
+    white-space:nowrap;
     min-width:0;
   }
+  .tag-fields .field{ display:contents; }
+  .tag-fields .colon, .classic-fields .colon{ font-weight:700; }
   .field{
     font-weight:700;
     color:var(--ink);
@@ -685,7 +692,7 @@
   .tag-subj-btn:hover{ opacity:1; }
   @media print{ .tag-subj-btn{ display:none; } }
 
-  .ce-tag .classic-fields{ flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
+  .ce-tag .classic-fields{ align-content:space-evenly; row-gap:0; }
   .ce-tag .classic-line{ margin-bottom:0; }
   .ce-tag .classic-line .val{ min-height:1.5em; border-bottom:1.3px dotted #444; }
   @media print{ .ce-tag .classic-line .val{ border-bottom:1.5px solid #000; } }
@@ -4021,6 +4028,7 @@ function renderSheet(){
 }
 
 
+function lbl(x){ return String(x).replace(/\s*[:：]\s*$/,''); }
 function renderClassicEmptySheet(){
   const sheet = document.getElementById('sheet');
   sheet.className = 'sheet cut-sheet';
@@ -4037,7 +4045,7 @@ function renderClassicEmptySheet(){
   const c2 = document.getElementById('classicColor2').value;
   const c3 = document.getElementById('classicColor3').value;
   const badge = state.classicBadgeImage ? `<img src="${state.classicBadgeImage}">` : (state.customImage ? `<img src="${state.customImage}">` : classicPlaceholderBadge());
-  const line = (lbl)=>`<div class="classic-line" style="font-size:13px;"><span>${lbl}</span><span class="val">&nbsp;</span></div>`;
+  const line = (lblText)=>`<div class="classic-line" style="font-size:13px;"><span>${lbl(lblText)}</span><span class="colon">:</span><span class="val">&nbsp;</span></div>`;
   let html = '';
   for(let i=0;i<total;i++){
     const breakClass = (i > 0 && i % 12 === 0) ? ' page-break-12' : '';
@@ -4141,10 +4149,10 @@ function renderCuteSheet(template){
       <div class="tag-border">${borderPatternSVG(patternVal, themeIdx, custom1, custom2)}</div>
       ${imageForTag ? `<div class="tag-avatar"><img src="${imageForTag}" style="width:${Math.round(57*imgScale/100)}px;height:${Math.round(75*imgScale/100)}px;object-fit:cover;border-radius:8px;"></div>` : ''}
       <div class="tag-fields" style="${imageForTag ? '' : 'padding-left:16px;'}font-size:${s.fontSize}px;${s.customFontName ? `font-family:'${s.customFontName.replace(/['"<>]/g,'')}','Noto Sans Sinhala','Iskoola Pota','Yaldevi',sans-serif;` : ''}">
-        <div class="field"><span class="lbl">${t.fName}</span><span class="val name-val">${escapeHTML(nameForTag)}</span></div>
-        ${template !== 'preschool' ? `<div class="field"><span class="lbl">${t.fClass}</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>` : ''}
-        ${showSubForTag ? `<div class="field"><span class="lbl">${t.fSub}</span><span class="val" style="font-weight:800;">${escapeHTML(subForTag)}</span></div>` : ''}
-        <div class="field"><span class="lbl">${t.fSchool}</span><span class="val school-val">${escapeHTML(schoolForTag)}</span></div>
+        <div class="field"><span class="lbl">${lbl(t.fName)}</span><span class="colon">:</span><span class="val name-val">${escapeHTML(nameForTag)}</span></div>
+        ${template !== 'preschool' ? `<div class="field"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>` : ''}
+        ${showSubForTag ? `<div class="field"><span class="lbl">${lbl(t.fSub)}</span><span class="colon">:</span><span class="val" style="font-weight:800;">${escapeHTML(subForTag)}</span></div>` : ''}
+        <div class="field"><span class="lbl">${lbl(t.fSchool)}</span><span class="colon">:</span><span class="val school-val">${escapeHTML(schoolForTag)}</span></div>
       </div>
     </div>`;
   }
@@ -4756,9 +4764,9 @@ function renderClassicSheet(){
       <div class="classic-badge">${state.classicBadgeImage ? `<img src="${state.classicBadgeImage}">` : (state.customImage ? `<img src="${state.customImage}">` : classicPlaceholderBadge())}</div>
       <div class="classic-school" style="font-size:${schoolSize}px;${fontFamilyOverride}">${escapeHTML(d.schoolForTag)}</div>
       <div class="classic-fields">
-        <div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${t.fName}</span><span class="val name-val">${escapeHTML(d.nameForTag)}</span></div>
-        <div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${t.fClass}</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>
-        ${d.showSubForTag ? `<div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${t.fSub}</span><span class="val" style="font-weight:800;">${escapeHTML(d.subForTag)}</span></div>` : ''}
+        <div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${lbl(t.fName)}</span><span class="colon">:</span><span class="val name-val">${escapeHTML(d.nameForTag)}</span></div>
+        <div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>
+        ${d.showSubForTag ? `<div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${lbl(t.fSub)}</span><span class="colon">:</span><span class="val" style="font-weight:800;">${escapeHTML(d.subForTag)}</span></div>` : ''}
       </div>
     </div>`;
   }
