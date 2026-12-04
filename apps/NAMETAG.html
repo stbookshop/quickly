@@ -809,6 +809,7 @@
 <div class="tab-row-outer">
   <div class="tab-row" style="flex-wrap:wrap;">
     <button class="tab-btn selected" id="tabDesignBtn" data-tab="design">🎨 <span id="lblTabDesign">Design</span></button>
+    <button class="tab-btn" id="tabDesign2Btn" data-tab="design2">🎨 <span id="lblTabDesign2">Design 2</span></button>
     <button class="tab-btn" id="tabPreschoolBtn" data-tab="preschool">🧸 <span id="lblTabPreschool">Pre School</span></button>
     <button class="tab-btn" id="tabClassicBtn" data-tab="classic">📋 <span id="lblTabClassic">Classic</span></button>
     <button class="tab-btn" id="tabClassicEmptyBtn" data-tab="classicEmpty">📝 <span id="lblTabClassicEmpty">Classic Empty</span></button>
@@ -941,6 +942,110 @@
     <p class="hint" id="pdfEachHint" style="display:none;"></p>
     <button id="clearAllBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:#c94f6d; font-weight:700; cursor:pointer; font-size:13px;">🗑️ <span id="lblClearAll">Clear All</span></button>
     <p class="hint" id="lblHint">Turn on "Background graphics" when printing for the best look. 12 tags fit on one A4 sheet (auto page-break).</p>
+    </div>
+
+        <div id="tabDesign2" style="display:none;">
+    <h2 id="lblQDetails">Details</h2>
+    <p class="hint" id="lblQHint2" style="margin-top:0;">Design 2: the tag shows only the picture, the name and the class. It has its own data.</p>
+
+    <label id="lblQNameSi" for="q_nameSi">Name in Sinhala (optional, for EN/සිං toggle)</label>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="q_nameSi" placeholder="e.g. අමායා පෙරේරා" style="flex:1;">
+      <button id="q_autoFillNameBtn" type="button" style="padding:0 12px; border:none; border-radius:10px; background:var(--sky); color:white; font-weight:700; cursor:pointer; white-space:nowrap; font-size:12px;">⇄ <span id="lblQAutoFill">Auto-fill English</span></button>
+    </div>
+
+    <label id="lblQName" for="q_name">Name</label>
+    <input type="text" id="q_name" placeholder="e.g. Amaya Perera">
+
+    <label id="lblQMultiNames" for="q_multiNames">Multiple names (one per line, optional)</label>
+    <textarea id="q_multiNames" rows="4" placeholder="Amaya Perera&#10;Nimal Silva&#10;Kavindi Fernando"></textarea>
+    <div style="display:flex; gap:8px; margin-top:6px;">
+      <button id="q_multiAutoFillBtn" type="button" style="flex:1; padding:6px 12px; border:none; border-radius:10px; background:var(--sky); color:white; font-weight:700; cursor:pointer; font-size:12px;">⇄ <span id="lblQMultiAutoFill">Auto-fill English for all names</span></button>
+      <button id="q_multiClearBtn" type="button" style="padding:6px 12px; border:2px solid var(--line); border-radius:10px; background:#FCFAF6; color:#c94f6d; font-weight:700; cursor:pointer; font-size:12px;">✕ <span id="lblQMultiClear">Clear</span></button>
+    </div>
+    <p id="q_multiAutoFillNote" style="font-size:11px; color:#8a8398; margin:6px 0 0; display:none;"></p>
+    <label id="lblQMultiNamesEn" for="q_multiNamesEn" style="display:none;">English names (auto-filled — edit if wrong, one per line, same order)</label>
+    <textarea id="q_multiNamesEn" rows="4" style="display:none;" placeholder="Amaya Perera&#10;Nimal Silva&#10;Kavindi Fernando"></textarea>
+
+    <label class="subject-check" style="margin-top:8px; display:inline-flex;">
+      <input type="checkbox" id="q_pageBreakToggle">
+      <span id="lblQPageBreak">New page per student when printing</span>
+    </label>
+    <label for="q_cls">ශ්‍රේණිය / Class</label>
+    <select id="q_cls"><option value="">-- තෝරන්න --</option><option value="1 ශ්‍රේණිය">1 ශ්‍රේණිය</option><option value="2 ශ්‍රේණිය">2 ශ්‍රේණිය</option><option value="3 ශ්‍රේණිය">3 ශ්‍රේණිය</option><option value="4 ශ්‍රේණිය">4 ශ්‍රේණිය</option><option value="5 ශ්‍රේණිය">5 ශ්‍රේණිය</option><option value="6 ශ්‍රේණිය">6 ශ්‍රේණිය</option><option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option><option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option><option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option><option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option><option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option><option value="12 ශ්‍රේණිය">12 ශ්‍රේණිය</option></select>
+    <input type="hidden" id="q_sec" value="">
+    <input type="hidden" id="q_sub" value="">
+
+    <div style="display:none;">
+    <label id="lblQSchoolSi" for="q_schoolSi">Design 2 name in Sinhala (optional, for EN/සිං toggle)</label>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="q_schoolSi" value="විමලධර්ම ජාතික පාසල" placeholder="e.g. රාජකීය විද්‍යාලය" style="flex:1;">
+      <button id="q_autoFillSchoolBtn" type="button" style="padding:0 12px; border:none; border-radius:10px; background:var(--sky); color:white; font-weight:700; cursor:pointer; white-space:nowrap; font-size:12px;">⇄ <span id="lblQAutoFill2">Auto-fill English</span></button>
+    </div>
+
+    <label id="lblQSchool" for="q_school">Design 2 name</label>
+    <input type="text" id="q_school" value="Wimaladharma National School">
+    </div>
+
+    <h2 style="margin-top:22px;" id="lblQFontSize">Text size</h2>
+    <div style="display:flex; align-items:center; gap:8px;"><button type="button" class="fs-step" id="q_fontSizeMinus">−</button><input type="range" id="q_fontSize" min="10" max="20" value="14" style="flex:1; min-width:0;"><button type="button" class="fs-step" id="q_fontSizePlus">+</button><span id="q_fontSizeVal" style="min-width:2.4em; text-align:right; font-weight:800;">14</span></div>
+
+    <label id="lblQCustomFont" for="q_fontSelect">Sinhala font</label>
+    <select id="q_fontSelect" style="width:100%; padding:10px 12px; border-radius:10px; border:2px solid var(--line); font-family:'Noto Sans Sinhala','Iskoola Pota','Yaldevi','Quicksand',sans-serif; font-size:14px; font-weight:600; color:var(--ink); background:#FCFAF6;">
+      <option value="">Default (Noto Sans Sinhala)</option>
+      <option value="Iskoola Pota">Iskoola Pota</option>
+      <option value="FM Bindumathi">FM Bindumathi</option>
+      <option value="FM Abhaya">FM Abhaya</option>
+      <option value="Malithi Web">Malithi Web</option>
+      <option value="Yaldevi">Yaldevi</option>
+      <option value="DL-Manel">DL-Manel</option>
+      <option value="custom">Other (type name)…</option>
+    </select>
+    <input type="text" id="q_customFont" placeholder="Type exact font name" style="margin-top:8px; display:none;">
+    <button id="q_checkFontsBtn" type="button" style="margin-top:8px; padding:6px 12px; border-radius:8px; border:2px solid var(--line); background:#FCFAF6; font-family:'Noto Sans Sinhala','Iskoola Pota','Yaldevi','Quicksand',sans-serif; font-weight:700; font-size:12px; cursor:pointer;">🔍 <span id="lblQCheckFonts">Check my installed fonts</span></button>
+    <p id="q_fontCheckNote" style="font-size:11px; color:#8a8398; margin:6px 0 0; display:none;"></p>
+
+    <h2 style="margin-top:22px;" id="lblQCount">Tags on sheet</h2>
+    <div class="count-row">
+      <button id="q_minus">−</button>
+      <span id="q_countLabel">8</span>
+      <button id="q_plus">+</button>
+    </div>
+
+    <label style="display:flex; gap:8px; align-items:center; margin:12px 0 4px; font-weight:700; font-size:13px; cursor:pointer;"><input type="checkbox" id="qNoLbl" checked style="width:16px; height:16px;"> <span id="qNoLblTxt">No labels, centered text</span></label>
+    <h2 style="margin-top:22px;" id="lblQImage">Custom picture</h2>
+    <p class="hint" style="margin:0 0 6px;" id="qGalleryHint">Pick a ready-made picture:</p>
+    <div id="qGallery" class="pic-gallery" data-key="q_customImage"></div>
+    <div style="display:flex; gap:8px; align-items:center; margin:6px 0;"><span id="qImgScaleLbl" style="font-weight:700; font-size:12px;">Picture size (all tags)</span><input type="range" id="qImgScale" min="60" max="150" step="5" value="120" style="flex:1; min-width:100px;"><span id="qImgScaleVal" style="font-size:12px; font-weight:700; min-width:38px;">120%</span></div>
+    <input type="file" id="q_imgUpload" accept="image/*">
+    <button id="q_clearImg" style="margin-top:8px; padding:6px 12px; border-radius:8px; border:2px solid var(--line); background:#FCFAF6; font-family:'Noto Sans Sinhala','Iskoola Pota','Yaldevi','Quicksand',sans-serif; font-weight:700; font-size:12px; cursor:pointer;">✕ <span id="lblQClearImg">Remove picture</span></button>
+
+    <h2 style="margin-top:22px;" id="lblQTheme">Theme colour</h2>
+    <div class="swatches" id="q_swatches"></div>
+    <div style="margin-top:10px; display:flex; align-items:center; gap:10px;">
+      <input type="color" id="q_customColor1" value="#FF6FA5" style="width:38px; height:38px; border:none; border-radius:8px; cursor:pointer; padding:0;">
+      <input type="color" id="q_customColor2" value="#FFC1DC" style="width:38px; height:38px; border:none; border-radius:8px; cursor:pointer; padding:0;">
+      <span id="lblQCustomColor" style="font-size:12px; font-weight:600; color:#6b6480;">Or pick your own colours</span>
+    </div>
+
+    <h2 style="margin-top:22px;" id="lblQPattern">Border pattern</h2>
+    <div class="pattern-grid" id="q_patterns"></div>
+
+    <h2 style="margin-top:22px;" id="qTagLblSize">Tag size (cm)</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div><label for="qTagW" style="font-size:12px;">Width</label>
+      <input type="number" id="qTagW" min="3" max="30" step="0.5" value="9" placeholder="9" style="width:100%; padding:8px 10px; border-radius:10px; border:2px solid var(--line); background:#FCFAF6;"></div>
+      <div><label for="qTagH" style="font-size:12px;">Height</label>
+      <input type="number" id="qTagH" min="2" max="30" step="0.5" value="4.5" placeholder="4.5" style="width:100%; padding:8px 10px; border-radius:10px; border:2px solid var(--line); background:#FCFAF6;"></div>
+    </div>
+    <p class="hint" style="margin-top:4px;">Default 8 × 4 cm. Change the numbers to resize; empty = auto.</p>
+
+    <button class="print-btn" id="q_printBtn" style="margin-top:16px;">🖨️ <span id="lblQPrint">Print / Save as PDF</span></button>
+    <button id="q_pdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📥 <span id="lblQPdfEach">Save all as PDFs (ZIP, named by student)</span></button>
+      <button id="a4_q_pdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📄 <span id="a4_q_pdfEachBtnTxt">A4 sheet PDF (exact size, for printing)</span></button>
+    <p class="hint" id="q_pdfEachHint" style="display:none;"></p>
+    <button id="q_clearAllBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:#c94f6d; font-weight:700; cursor:pointer; font-size:13px;">🗑️ <span id="lblQClearAll">Clear All</span></button>
+    <p class="hint" id="lblQHint">Turn on "Background graphics" when printing for the best look. 12 tags fit on one A4 sheet (auto page-break).</p>
     </div>
 
     <div id="tabPreschool" style="display:none;">
@@ -1716,8 +1821,13 @@ let state = {
   pattern: 'star',
   p_theme: 0,
   p_pattern: 'star',
+  q_theme: 0,
+  q_pattern: 'star',
+  q_customImage: null,
+  q_customColor1: '#FF6FA5',
+  q_customColor2: '#FFC1DC',
   lang: 'si',
-  noLabels: {cute:true, preschool:true, classic:true},
+  noLabels: {cute:true, preschool:true, design2:true, classic:true},
   customImage: null,
   p_customImage: null,
   subjectsMaster: loadSavedSubjects(),
@@ -1746,6 +1856,7 @@ let state = {
   activeTemplate: 'cute',
   byTemplate: {
     cute: { count:8, fontSize:14, subColor:'', customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:true, pageBreakPerStudent:false, multiNamesTranslated:[] },
+    design2: { count:8, fontSize:14, customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:false, pageBreakPerStudent:false, multiNamesTranslated:[] },
     preschool: { count:8, fontSize:14, customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:false, pageBreakPerStudent:false, multiNamesTranslated:[] },
     classic: { count:8, fontSize:14, fontSizeCls:14, fontSizeSub:14, customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:true, pageBreakPerStudent:false, multiNamesTranslated:[] }
   },
@@ -1944,12 +2055,15 @@ const EXTRA_LABELS = [
   ['tagImgSizeTxt','Picture size','පින්තූරයේ ප්‍රමාණය'],
   ['dImgScaleLbl','Picture size (all tags)','පින්තූරයේ ප්‍රමාණය (සියලුම tag)'],
   ['pImgScaleLbl','Picture size (all tags)','පින්තූරයේ ප්‍රමාණය (සියලුම tag)'],
+  ['qImgScaleLbl','Picture size (all tags)','පින්තූරයේ ප්‍රමාණය (සියලුම tag)'],
   ['bagTagNameScaleLbl','Name font size','නමේ අකුරු ප්‍රමාණය'],
   ['dNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
   ['pNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
+  ['qNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
   ['cNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
   ['a4_pdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
   ['a4_p_pdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
+  ['a4_q_pdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
   ['a4_classicPdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
   ['a4_cePrintBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
   ['ceTitle','Classic Empty','Classic හිස් tag'],
@@ -2004,6 +2118,29 @@ function applyLanguage(){
   document.getElementById('lblPPrint').textContent = t.print;
   document.getElementById('lblPClearAll').textContent = t.clearAll;
   document.getElementById('lblPHint').textContent = t.hint;
+  document.getElementById('lblQDetails').textContent = t.details;
+  document.getElementById('lblQNameSi').textContent = t.nameSi;
+  document.getElementById('lblQAutoFill').textContent = t.autoFill;
+  document.getElementById('lblQName').textContent = t.name;
+  document.getElementById('lblQMultiNames').textContent = t.multiNames;
+  document.getElementById('lblQMultiAutoFill').textContent = t.multiAutoFill;
+  document.getElementById('lblQMultiClear').textContent = t.multiClear;
+  document.getElementById('lblQMultiNamesEn').textContent = t.multiNamesEn;
+  document.getElementById('lblQPageBreak').textContent = t.pageBreak;
+  document.getElementById('lblQSchoolSi').textContent = t.pSchoolSi;
+  document.getElementById('lblQAutoFill2').textContent = t.autoFill;
+  document.getElementById('lblQSchool').textContent = t.pSchool;
+  document.getElementById('lblQFontSize').textContent = t.fontSize;
+  document.getElementById('lblQCustomFont').textContent = t.customFont;
+  document.getElementById('lblQCount').textContent = t.count;
+  document.getElementById('lblQImage').textContent = t.image;
+  document.getElementById('lblQClearImg').textContent = t.clearImg;
+  document.getElementById('lblQTheme').textContent = t.theme;
+  document.getElementById('lblQCustomColor').textContent = t.customColorLabel;
+  document.getElementById('lblQPattern').textContent = t.pattern;
+  document.getElementById('lblQPrint').textContent = t.print;
+  document.getElementById('lblQClearAll').textContent = t.clearAll;
+  document.getElementById('lblQHint').textContent = t.hint;
   document.getElementById('lblTabSubjectLabels').textContent = i18n.en.tabSubjectLabels;
   document.getElementById('lblSubjectLabelsTitle').textContent = t.subjectLabelsTitle;
   document.getElementById('lblSubjectLabelsHint').textContent = t.subjectLabelsHint;
@@ -2223,12 +2360,29 @@ function renderControls(){
     el.addEventListener('click', ()=>{ state.p_pattern = el.dataset.p; renderControls(); renderSheet(); });
   });
 
+  const qsw = document.getElementById('q_swatches');
+  qsw.innerHTML = themes.map((t,i)=>`
+    <div class="swatch ${i===state.q_theme?'selected':''}" data-i="${i}"
+      style="background:linear-gradient(135deg,${t.c1},${t.c2})"></div>
+  `).join('');
+  qsw.querySelectorAll('.swatch').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.q_theme = parseInt(el.dataset.i); renderControls(); renderSheet(); });
+  });
+  const qpg = document.getElementById('q_patterns');
+  qpg.innerHTML = patterns.map(p=>`
+    <div class="pattern-opt ${p===state.q_pattern?'selected':''}" data-p="${p}">${patternIcon[p]}</div>
+  `).join('');
+  qpg.querySelectorAll('.pattern-opt').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.q_pattern = el.dataset.p; renderControls(); renderSheet(); });
+  });
+
   updateCountUI('cute');
   updateCountUI('preschool');
+  updateCountUI('design2');
 }
 
 function updateCountUI(template){
-  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : '');
+  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : ''));
   const total = getTotalTagCount(template);
   const namesList = getMultiNames(template);
   const subjectsList = getCheckedSubjects(template);
@@ -2241,7 +2395,7 @@ function updateCountUI(template){
 }
 
 function getFields(template){
-  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : '');
+  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : ''));
   return {
     name: document.getElementById(p+'name').value || '________',
     nameSi: document.getElementById(p+'nameSi').value,
@@ -2254,7 +2408,7 @@ function getFields(template){
 }
 
 function getMultiNames(template){
-  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : '');
+  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : ''));
   const raw = document.getElementById(p+'multiNames').value;
   return raw.split('\n').map(s=>s.trim()).filter(Boolean);
 }
@@ -2272,7 +2426,7 @@ function getCheckedSubjects(template){
 }
 
 function renderSubjectChecklist(template){
-  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : '');
+  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : ''));
   const s = state.byTemplate[template];
   const box = document.getElementById(p+'subjectChecklist');
   if(state.subjectsMaster.length === 0){ box.innerHTML = ''; return; }
@@ -3759,6 +3913,19 @@ document.getElementById('p_customColor2').addEventListener('input', (e)=>{
   renderSheet();
 });
 
+document.getElementById('q_customColor1').addEventListener('input', (e)=>{
+  state.q_customColor1 = e.target.value;
+  state.q_theme = 'custom';
+  renderControls();
+  renderSheet();
+});
+document.getElementById('q_customColor2').addEventListener('input', (e)=>{
+  state.q_customColor2 = e.target.value;
+  state.q_theme = 'custom';
+  renderControls();
+  renderSheet();
+});
+
 const subjectDict = {
   'Sinhala':'සිංහල', 'Sinhala Language':'සිංහල භාෂාව', 'Sinhala Literature':'සිංහල සාහිත්‍යය',
   'Maths':'ගණිතය', 'Mathematics':'ගණිතය',
@@ -3966,6 +4133,7 @@ document.getElementById('newSubjectInput').addEventListener('keydown', (e)=>{
 
 function showTab(tab){
   document.getElementById('tabDesign').style.display = tab === 'design' ? 'block' : 'none';
+  document.getElementById('tabDesign2').style.display = tab === 'design2' ? 'block' : 'none';
   document.getElementById('tabPreschool').style.display = tab === 'preschool' ? 'block' : 'none';
   document.getElementById('tabClassic').style.display = tab === 'classic' ? 'block' : 'none';
   document.getElementById('tabClassicEmpty').style.display = tab === 'classicEmpty' ? 'block' : 'none';
@@ -3980,6 +4148,7 @@ function showTab(tab){
   document.getElementById('tabLang').style.display = tab === 'lang' ? 'block' : 'none';
   document.getElementById('tabSettings').style.display = tab === 'settings' ? 'block' : 'none';
   document.getElementById('tabDesignBtn').classList.toggle('selected', tab === 'design');
+  document.getElementById('tabDesign2Btn').classList.toggle('selected', tab === 'design2');
   document.getElementById('tabPreschoolBtn').classList.toggle('selected', tab === 'preschool');
   document.getElementById('tabClassicBtn').classList.toggle('selected', tab === 'classic');
   document.getElementById('tabClassicEmptyBtn').classList.toggle('selected', tab === 'classicEmpty');
@@ -3996,6 +4165,7 @@ function showTab(tab){
   if(tab === 'lang') renderLangTagList();
   if(tab !== 'gradeTag' && tab !== 'collarTag' && tab !== 'fullPage'){ pageMarginMm = null; pageSizeAuto = false; applyPageStyle(); }
   if(tab === 'design'){ state.activeTemplate = 'cute'; renderSheet(); }
+  if(tab === 'design2'){ state.activeTemplate = 'design2'; renderSheet(); }
   if(tab === 'preschool'){ state.activeTemplate = 'preschool'; renderSheet(); }
   if(tab === 'classic'){ state.activeTemplate = 'classic'; renderClassicSheet(); }
   if(tab === 'classicEmpty'){ renderClassicEmptySheet(); }
@@ -4008,6 +4178,7 @@ function showTab(tab){
   if(tab === 'fullPage'){ renderFullPageSheet(); }
 }
 document.getElementById('tabDesignBtn').addEventListener('click', ()=> showTab('design'));
+document.getElementById('tabDesign2Btn').addEventListener('click', ()=> showTab('design2'));
 document.getElementById('tabPreschoolBtn').addEventListener('click', ()=> showTab('preschool'));
 document.getElementById('tabClassicBtn').addEventListener('click', ()=> showTab('classic'));
 document.getElementById('tabClassicEmptyBtn').addEventListener('click', ()=> showTab('classicEmpty'));
@@ -4118,6 +4289,7 @@ function renderSheet(){
   if(ceActive){ renderClassicEmptySheet(); return; }
   if(state.activeTemplate === 'classic'){ renderClassicSheet(); }
   else if(state.activeTemplate === 'preschool'){ renderCuteSheet('preschool'); }
+  else if(state.activeTemplate === 'design2'){ renderCuteSheet('design2'); }
   else { renderCuteSheet('cute'); }
 }
 
@@ -4311,28 +4483,28 @@ function alignLinesToName(){
 }
 const safeRun = fn => { try{ fn(); }catch(e){ /* fitting is cosmetic: never let it break the tags */ } };
 // Text size controls: +/- buttons and a live value readout next to each slider.
-['fontSize','p_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{
+['fontSize','p_fontSize','q_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{
   const sl = document.getElementById(id);
   const step = d=>{ sl.value = Math.max(+sl.min, Math.min(+sl.max, (parseInt(sl.value)||14) + d)); sl.dispatchEvent(new Event('input',{bubbles:true})); };
   document.getElementById(id+'Minus').addEventListener('click', ()=>step(-1));
   document.getElementById(id+'Plus').addEventListener('click', ()=>step(1));
 });
 function syncFontLabels(){
-  ['fontSize','p_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{ const l = document.getElementById(id+'Val'), sl = document.getElementById(id); if(l && sl) l.textContent = sl.value; });
+  ['fontSize','p_fontSize','q_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{ const l = document.getElementById(id+'Val'), sl = document.getElementById(id); if(l && sl) l.textContent = sl.value; });
 }
 // Web fonts can arrive after the first render and change the text width: redraw the visible
 // tag sheet so the fitting is measured with the final fonts.
 if(document.fonts && document.fonts.addEventListener){
   document.fonts.addEventListener('loadingdone', ()=>{
     const vis = id=>{ const e = document.getElementById(id); return e && e.style.display !== 'none'; };
-    if(vis('tabDesign') || vis('tabPreschool') || vis('tabClassic') || vis('tabClassicEmpty')) safeRun(renderSheet);
+    if(vis('tabDesign') || vis('tabPreschool') || vis('tabDesign2') || vis('tabClassic') || vis('tabClassicEmpty')) safeRun(renderSheet);
   });
 }
 
 new MutationObserver(()=>{ safeRun(syncFontLabels); safeRun(fitValsWidth); safeRun(fitContentHeight); safeRun(fitPreviewZoom); safeRun(updatePreviewNote); safeRun(alignLinesToName); }).observe(document.getElementById('sheet'), {childList:true});
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ safeRun(fitValsWidth); safeRun(fitContentHeight); safeRun(alignLinesToName); });
 window.addEventListener('resize', ()=>{ safeRun(fitPreviewZoom); safeRun(updatePreviewNote); });
-['dTagW','dTagH','cTagW','cTagH','pTagW','pTagH'].forEach(id=>{
+['dTagW','dTagH','cTagW','cTagH','pTagW','pTagH','qTagW','qTagH'].forEach(id=>{
   document.getElementById(id).addEventListener('input', ()=>renderSheet());
 });
 
@@ -4341,7 +4513,7 @@ function renderCuteSheet(template){
   const s = state.byTemplate[template];
   const f = getFields(template);
   const namesList = getMultiNames(template);
-  const hasSubjectFeature = template !== 'preschool';
+  const hasSubjectFeature = template !== 'preschool' && template !== 'design2';
   const subjectsList = hasSubjectFeature ? getCheckedSubjects(template) : [];
   if(hasSubjectFeature) renderSubjectChecklist(template);
   const total = getTotalTagCount(template);
@@ -4350,7 +4522,7 @@ function renderCuteSheet(template){
   sheet.style.justifyContent = '';
   sheet.style.gridTemplateColumns = total === 1 ? '1fr' : '1fr 1fr';
   sheet.style.maxWidth = total === 1 ? '420px' : '820px';
-  const sizeInfo = getTagSizeStyle(template === 'preschool' ? 'pTag' : 'dTag', 130);
+  const sizeInfo = getTagSizeStyle(template === 'preschool' ? 'pTag' : (template === 'design2' ? 'qTag' : 'dTag'), 130);
   applyTagSizeLayout(sheet, sizeInfo.custom);
   let html = '';
   const crossProduct = namesList.length > 0 && subjectsList.length > 0;
@@ -4370,15 +4542,16 @@ function renderCuteSheet(template){
     // unless a per-student break already falls on this tag.
     const is12Break = !isStudentBreak && i > 0 && i % 12 === 0;
     const breakClass = isStudentBreak ? ' student-break' : (is12Break ? ' page-break-12' : '');
-    const themeIdx = template === 'preschool' ? state.p_theme : state.theme;
-    const patternVal = template === 'preschool' ? state.p_pattern : state.pattern;
-    const custom1 = template === 'preschool' ? state.p_customColor1 : state.customColor1;
-    const custom2 = template === 'preschool' ? state.p_customColor2 : state.customColor2;
-    const globalImg = template === 'preschool' ? state.p_customImage : state.customImage;
+    const _px = template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : '');
+    const themeIdx = _px ? state[_px+'theme'] : state.theme;
+    const patternVal = _px ? state[_px+'pattern'] : state.pattern;
+    const custom1 = _px ? state[_px+'customColor1'] : state.customColor1;
+    const custom2 = _px ? state[_px+'customColor2'] : state.customColor2;
+    const globalImg = _px ? state[_px+'customImage'] : state.customImage;
     s.tagImages = s.tagImages || {};
     const imageForTag = (s.tagImages[i] !== undefined) ? s.tagImages[i] : globalImg;
     s.tagImgScale = s.tagImgScale || {};
-    const globalScale = template === 'preschool' ? (state.p_imgScale || 120) : (state.imgScale || 120);
+    const globalScale = _px ? (state[_px+'imgScale'] || 120) : (state.imgScale || 120);
     const imgScale = s.tagImgScale[i] || globalScale;
     html += `
     <div class="tag${included ? '' : ' excluded'}${breakClass}" style="${sizeInfo.style}${imageForTag ? (imgScale !== 100 ? `grid-template-columns:${Math.round(64*imgScale/100)}px 1fr;` : '') : 'grid-template-columns:1fr;'}">
@@ -4390,9 +4563,9 @@ function renderCuteSheet(template){
       ${imageForTag ? `<div class="tag-avatar"><img src="${imageForTag}" style="width:${Math.round(57*imgScale/100)}px;height:${Math.round(75*imgScale/100)}px;object-fit:cover;border-radius:8px;"></div>` : ''}
       <div class="tag-fields${(state.noLabels||{})[template] ? ' no-labels' : ''}" style="${imageForTag ? '' : 'padding-left:16px;'}font-size:${s.fontSize}px;${s.customFontName ? `font-family:'${s.customFontName.replace(/['"<>]/g,'')}','Noto Sans Sinhala','Iskoola Pota','Yaldevi',sans-serif;` : ''}">
         <div class="field"><span class="lbl">${lbl(t.fName)}</span><span class="colon">:</span><span class="val name-val">${escapeHTML(nameForTag)}</span></div>
-        ${template !== 'preschool' ? `<div class="field"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>` : ''}
+        ${template === 'design2' ? `<div class="field"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls === '___' ? '' : f.cls)}</span></div>` : (template !== 'preschool' ? `<div class="field"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>` : '')}
         ${showSubForTag ? `<div class="field"><span class="lbl">${lbl(t.fSub)}</span><span class="colon">:</span><span class="val" style="font-weight:800;${(template==='cute' && s.subColor) ? `color:${s.subColor};-webkit-print-color-adjust:exact;print-color-adjust:exact;` : ''}">${escapeHTML(subForTag)}</span></div>` : ''}
-        <div class="field"><span class="lbl">${lbl(t.fSchool)}</span><span class="colon">:</span><span class="val school-val">${escapeHTML(schoolForTag)}</span></div>
+        ${template === 'design2' ? '' : `<div class="field"><span class="lbl">${lbl(t.fSchool)}</span><span class="colon">:</span><span class="val school-val">${escapeHTML(schoolForTag)}</span></div>`}
       </div>
     </div>`;
   }
@@ -4507,7 +4680,7 @@ async function exportA4SheetPDF(btn){
     sheet.style.zoom = prevZoom; btn.disabled = false; btn.innerHTML = original;
   }
 }
-['a4_pdfEachBtn','a4_p_pdfEachBtn','a4_classicPdfEachBtn','a4_cePrintBtn'].forEach(id=>{
+['a4_pdfEachBtn','a4_p_pdfEachBtn','a4_q_pdfEachBtn','a4_classicPdfEachBtn','a4_cePrintBtn'].forEach(id=>{
   document.getElementById(id).addEventListener('click', e=> exportA4SheetPDF(e.currentTarget));
 });
 
@@ -4817,9 +4990,9 @@ function ensureTagImgModal(){
     st.tagImgScale = st.tagImgScale || {};
     if(document.getElementById('tagImgAll').checked){
       st.tagImgScale = {};
-      const gk = tagImgTarget.template === 'preschool' ? 'p_imgScale' : 'imgScale';
+      const gk = tagImgTarget.template === 'preschool' ? 'p_imgScale' : (tagImgTarget.template === 'design2' ? 'q_imgScale' : 'imgScale');
       state[gk] = v;
-      const gs = document.getElementById(tagImgTarget.template === 'preschool' ? 'pImgScale' : 'dImgScale');
+      const gs = document.getElementById(tagImgTarget.template === 'preschool' ? 'pImgScale' : (tagImgTarget.template === 'design2' ? 'qImgScale' : 'dImgScale'));
       gs.value = v; document.getElementById(gs.id + 'Val').textContent = v + '%';
     } else st.tagImgScale[tagImgTarget.idx] = v;
     renderSheet();
@@ -4843,7 +5016,7 @@ function openTagImgPicker(template, idx){
   applyExtraLabels();
   const m = ensureTagImgModal(); m.style.display = 'flex'; buildTagImgGallery();
   document.getElementById('tagImgAll').checked = false;
-  const cur = (state.byTemplate[template].tagImgScale || {})[idx] || (template === 'preschool' ? (state.p_imgScale || 120) : (state.imgScale || 120));
+  const cur = (state.byTemplate[template].tagImgScale || {})[idx] || (template === 'preschool' ? (state.p_imgScale || 120) : (template === 'design2' ? (state.q_imgScale || 120) : (state.imgScale || 120)));
   document.getElementById('tagImgScale').value = cur;
   document.getElementById('tagImgScaleVal').textContent = cur + '%';
 }
@@ -4856,7 +5029,7 @@ function setTagImg(val){
     // Apply to every tag: set the shared picture and drop all per-tag pictures
     st.tagImages = {};
     if(val !== undefined){
-      state[tagImgTarget.template === 'preschool' ? 'p_customImage' : 'customImage'] = val;
+      state[tagImgTarget.template === 'preschool' ? 'p_customImage' : (tagImgTarget.template === 'design2' ? 'q_customImage' : 'customImage')] = val;
       buildPictureGalleries();
     }
   } else if(val === undefined){
@@ -4883,27 +5056,27 @@ function buildPictureGalleries(){
     box.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
       const url = PICTURE_GALLERY[+btn.dataset.i].u;
       state[key] = (state[key]===url) ? null : url;
-      const fi = document.getElementById(key==='customImage'?'imgUpload':'p_imgUpload'); if(fi) fi.value='';
+      const fi = document.getElementById(key==='customImage'?'imgUpload':(key==='q_customImage'?'q_imgUpload':'p_imgUpload')); if(fi) fi.value='';
       buildPictureGalleries(); renderSheet();
     }));
   });
 }
-['clearImg','p_clearImg'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setTimeout(buildPictureGalleries,0)));
-['imgUpload','p_imgUpload'].forEach(id=>document.getElementById(id).addEventListener('change',()=>setTimeout(buildPictureGalleries,50)));
+['clearImg','p_clearImg','q_clearImg'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setTimeout(buildPictureGalleries,0)));
+['imgUpload','p_imgUpload','q_imgUpload'].forEach(id=>document.getElementById(id).addEventListener('change',()=>setTimeout(buildPictureGalleries,50)));
 buildPictureGalleries();
-[['dNoLbl','cute'],['pNoLbl','preschool'],['cNoLbl','classic']].forEach(([id,key])=>{
+[['dNoLbl','cute'],['pNoLbl','preschool'],['qNoLbl','design2'],['cNoLbl','classic']].forEach(([id,key])=>{
   document.getElementById(id).addEventListener('change', e=>{
     state.noLabels = state.noLabels || {};
     state.noLabels[key] = e.target.checked;
     renderSheet();
   });
 });
-[['dImgScale','imgScale'],['pImgScale','p_imgScale']].forEach(([id,key])=>{
+[['dImgScale','imgScale'],['pImgScale','p_imgScale'],['qImgScale','q_imgScale']].forEach(([id,key])=>{
   document.getElementById(id).addEventListener('input', e=>{
     const v = parseInt(e.target.value);
     state[key] = v;
     document.getElementById(id+'Val').textContent = v + '%';
-    const tpl = key === 'imgScale' ? 'cute' : 'preschool';
+    const tpl = key === 'imgScale' ? 'cute' : (key === 'q_imgScale' ? 'design2' : 'preschool');
     state.byTemplate[tpl].tagImgScale = {};   // size for all tags: clear per-tag overrides
     renderSheet();
   });
@@ -4941,6 +5114,153 @@ document.getElementById('p_clearAllBtn').addEventListener('click', ()=>{
   document.getElementById('p_customColor2').value = '#FFC1DC';
   state.p_customImage = null;
   document.getElementById('p_imgUpload').value = '';
+  renderControls();
+  renderSheet();
+});
+
+
+// ---- Design 2 tab (own data; picture + name + class only) ----
+document.getElementById('q_autoFillNameBtn').addEventListener('click', ()=>{
+  const siVal = document.getElementById('q_nameSi').value.trim();
+  if(!siVal) return;
+  document.getElementById('q_name').value = transliterateSinhala(siVal);
+  renderSheet();
+});
+document.getElementById('q_autoFillSchoolBtn').addEventListener('click', ()=>{
+  const siVal = document.getElementById('q_schoolSi').value.trim();
+  if(!siVal) return;
+  document.getElementById('q_school').value = transliterateSinhala(siVal);
+  renderSheet();
+});
+['q_name','q_nameSi','q_school','q_schoolSi'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderSheet);
+});
+document.getElementById('q_nameSi').addEventListener('input', (e)=>{
+  if(e.target.value.trim() === '') document.getElementById('q_name').value = '';
+});
+document.getElementById('q_schoolSi').addEventListener('input', (e)=>{
+  if(e.target.value.trim() === '') document.getElementById('q_school').value = '';
+});
+document.getElementById('q_multiNames').addEventListener('input', renderSheet);
+document.getElementById('q_multiAutoFillBtn').addEventListener('click', ()=>{
+  const names = getMultiNames('design2');
+  if(names.length === 0) return;
+  const translated = names.map(n => transliterateSinhala(n));
+  state.byTemplate.design2.multiNamesTranslated = translated;
+  const note = document.getElementById('q_multiAutoFillNote');
+  note.style.display = 'block';
+  note.textContent = state.lang === 'si'
+    ? `✓ නම් ${names.length}ක් English බවට හැරවුවා. පහළින් වැරදි නමක් තිබ්බොත් edit කරන්න, ඊට පස්සේ "EN/සිං" button එකෙන් tag එකේ language මාරු කරන්න.`
+    : `✓ Converted ${names.length} name(s) to English. Edit any wrong ones below, then use the "EN/සිං" button on each tag to switch.`;
+  const enBox = document.getElementById('q_multiNamesEn');
+  enBox.value = translated.join('\n');
+  enBox.style.display = 'block';
+  document.getElementById('lblQMultiNamesEn').style.display = 'block';
+  renderSheet();
+});
+document.getElementById('q_multiNamesEn').addEventListener('input', (e)=>{
+  state.byTemplate.design2.multiNamesTranslated = e.target.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  renderSheet();
+});
+document.getElementById('q_multiClearBtn').addEventListener('click', ()=>{
+  document.getElementById('q_multiNames').value = '';
+  state.byTemplate.design2.multiNamesTranslated = [];
+  const note = document.getElementById('q_multiAutoFillNote');
+  note.style.display = 'none';
+  note.textContent = '';
+  document.getElementById('q_multiNamesEn').value = '';
+  document.getElementById('q_multiNamesEn').style.display = 'none';
+  document.getElementById('lblQMultiNamesEn').style.display = 'none';
+  renderSheet();
+});
+document.getElementById('q_pageBreakToggle').addEventListener('change', (e)=>{
+  state.byTemplate.design2.pageBreakPerStudent = e.target.checked;
+  renderSheet();
+});
+document.getElementById('q_minus').addEventListener('click', ()=>{
+  const s = state.byTemplate.design2;
+  if(s.count>1){ s.count -= 1; renderControls(); renderSheet(); }
+});
+document.getElementById('q_plus').addEventListener('click', ()=>{
+  const s = state.byTemplate.design2;
+  if(s.count<20){ s.count += 1; renderControls(); renderSheet(); }
+});
+document.getElementById('q_fontSize').addEventListener('input', (e)=>{
+  state.byTemplate.design2.fontSize = parseInt(e.target.value);
+  renderSheet();
+});
+document.getElementById('q_fontSelect').addEventListener('change', (e)=>{
+  const val = e.target.value;
+  const customInput = document.getElementById('q_customFont');
+  if(val === 'custom'){
+    customInput.style.display = 'block';
+    state.byTemplate.design2.customFontName = customInput.value.trim();
+  } else {
+    customInput.style.display = 'none';
+    state.byTemplate.design2.customFontName = val;
+  }
+  renderSheet();
+});
+document.getElementById('q_customFont').addEventListener('input', (e)=>{
+  state.byTemplate.design2.customFontName = e.target.value.trim();
+  renderSheet();
+});
+document.getElementById('q_checkFontsBtn').addEventListener('click', ()=> checkFontsWithLocalAPI('q_fontSelect','q_fontCheckNote'));
+document.getElementById('q_imgUpload').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  resizeImageFile(file, 500, 0.85).then((dataUrl)=>{
+    state.q_customImage = dataUrl;
+    renderSheet();
+  }).catch(()=>{
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      state.q_customImage = ev.target.result;
+      renderSheet();
+    };
+    reader.readAsDataURL(file);
+  });
+});
+document.getElementById('q_clearImg').addEventListener('click', ()=>{
+  state.q_customImage = null;
+  document.getElementById('q_imgUpload').value = '';
+  renderSheet();
+});
+document.getElementById('q_printBtn').addEventListener('click', ()=> window.print());
+document.getElementById('q_cls').addEventListener('change', renderSheet);
+
+document.getElementById('q_pdfEachBtn').addEventListener('click', (e)=>{
+  const tags = Array.from(document.querySelectorAll('#sheet .tag:not(.excluded)'));
+  exportElementsAsPDFs(tags, (el)=> el.querySelector('.name-val')?.textContent, document.getElementById('q_pdfEachHint'), e.currentTarget);
+});
+document.getElementById('q_clearAllBtn').addEventListener('click', ()=>{
+  const msg = state.lang === 'si'
+    ? 'මේකෙන් Design 2 tab එකේ දාපු සියලුම නම්, පාසල සහ text clear වෙනවා. හරිද?'
+    : 'This will clear all names, design2 name and text on the Design 2 tab. Continue?';
+  if(!confirm(msg)) return;
+  ['q_name','q_nameSi','q_multiNames','q_multiNamesEn','q_school','q_schoolSi','q_customFont','q_cls'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('q_multiNamesEn').style.display = 'none';
+  document.getElementById('lblQMultiNamesEn').style.display = 'none';
+  document.getElementById('q_multiAutoFillNote').style.display = 'none';
+  document.getElementById('q_fontSize').value = 14;
+  document.getElementById('q_fontSelect').value = '';
+  document.getElementById('q_customFont').style.display = 'none';
+  const s = state.byTemplate.design2;
+  s.fontSize = 14;
+  s.customFontName = '';
+  s.tagLangOverrides = {};
+  s.tagIncluded = {};
+  s.multiNamesTranslated = [];
+  state.q_theme = 0;
+  state.q_pattern = 'star';
+  state.q_customColor1 = '#FF6FA5';
+  state.q_customColor2 = '#FFC1DC';
+  document.getElementById('q_customColor1').value = '#FF6FA5';
+  document.getElementById('q_customColor2').value = '#FFC1DC';
+  state.q_customImage = null;
+  document.getElementById('q_imgUpload').value = '';
   renderControls();
   renderSheet();
 });
@@ -5372,6 +5692,7 @@ document.getElementById('c_checkFontsBtn').addEventListener('click', ()=> checkF
 
 markFontOptionsWithCanvas('fontSelect');
 markFontOptionsWithCanvas('p_fontSelect');
+markFontOptionsWithCanvas('q_fontSelect');
 markFontOptionsWithCanvas('c_fontSelect');
 
 // Populate Class (1-13) and Section (A-Z) dropdowns
