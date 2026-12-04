@@ -124,6 +124,7 @@
   }
   .classic-badge img{ width:100%; height:100%; object-fit:cover; }
   .classic-school{
+    -webkit-print-color-adjust:exact; print-color-adjust:exact; color-adjust:exact;
     font-weight:800; font-size:13px; text-align:center; color:#111; margin-bottom:3px;
     font-family:'Baloo 2','Noto Sans Sinhala','Iskoola Pota',sans-serif;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-shrink:0;
@@ -696,6 +697,8 @@
 
   .ce-tag .classic-fields{ display:grid; grid-auto-rows:1fr; align-content:stretch; align-items:end; row-gap:0; min-height:0; }
   .ce-tag .classic-school{ margin-bottom:3px; }
+  /* School header: use the full width between the colour stripe and the right border, centred */
+  .classic-tag:not(.ce-tag) .classic-school{ margin-left:-16px; margin-right:-6px; }
   .ce-tag.classic-tag{ padding-left:62px; }   /* writing area starts closer to the colour stripe */
   .ce-tag .classic-line > span{ align-self:end; line-height:1.15; }
   .ce-tag .classic-line{ margin-bottom:0; }
@@ -782,7 +785,7 @@
     .sheet-wrap{ overflow:visible; }
     .filetag-box{ break-inside:avoid; page-break-inside:avoid; }
     .student-break{ break-before:page; page-break-before:always; }
-    .page-break-12{ break-before:page; page-break-before:always; }
+    .page-break-12{ break-before:auto; page-break-before:auto; }   /* pages fill naturally: 12 on A4, 10 on Letter */
   }
 </style>
 <style id="pageOrientationStyle">@page{ size: A4 portrait; }</style>
@@ -929,6 +932,7 @@
 
     <button class="print-btn" id="printBtn" style="margin-top:16px;">🖨️ <span id="lblPrint">Print / Save as PDF</span></button>
     <button id="pdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📥 <span id="lblPdfEach">Save all as PDFs (ZIP, named by student)</span></button>
+      <button id="a4_pdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📄 <span id="a4_pdfEachBtnTxt">A4 sheet PDF (exact size, for printing)</span></button>
     <p class="hint" id="pdfEachHint" style="display:none;"></p>
     <button id="clearAllBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:#c94f6d; font-weight:700; cursor:pointer; font-size:13px;">🗑️ <span id="lblClearAll">Clear All</span></button>
     <p class="hint" id="lblHint">Turn on "Background graphics" when printing for the best look. 12 tags fit on one A4 sheet (auto page-break).</p>
@@ -1030,6 +1034,7 @@
 
     <button class="print-btn" id="p_printBtn" style="margin-top:16px;">🖨️ <span id="lblPPrint">Print / Save as PDF</span></button>
     <button id="p_pdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📥 <span id="lblPPdfEach">Save all as PDFs (ZIP, named by student)</span></button>
+      <button id="a4_p_pdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📄 <span id="a4_p_pdfEachBtnTxt">A4 sheet PDF (exact size, for printing)</span></button>
     <p class="hint" id="p_pdfEachHint" style="display:none;"></p>
     <button id="p_clearAllBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:#c94f6d; font-weight:700; cursor:pointer; font-size:13px;">🗑️ <span id="lblPClearAll">Clear All</span></button>
     <p class="hint" id="lblPHint">Turn on "Background graphics" when printing for the best look. 12 tags fit on one A4 sheet (auto page-break).</p>
@@ -1135,6 +1140,7 @@
       <label style="display:flex; gap:8px; align-items:center; margin:12px 0 4px; font-weight:700; font-size:13px; cursor:pointer;"><input type="checkbox" id="cNoLbl" checked style="width:16px; height:16px;"> <span id="cNoLblTxt">No labels, centered text</span></label>
     <button class="print-btn" id="classicPrintBtn" style="margin-top:16px;">🖨️ <span id="lblClassicPrint">Print / Save as PDF</span></button>
       <button id="classicPdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📥 <span id="lblClassicPdfEach">Save all as PDFs (ZIP, named by student)</span></button>
+      <button id="a4_classicPdfEachBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📄 <span id="a4_classicPdfEachBtnTxt">A4 sheet PDF (exact size, for printing)</span></button>
       <p class="hint" id="classicPdfEachHint" style="display:none;"></p>
       <button id="classicClearAllBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:#c94f6d; font-weight:700; cursor:pointer; font-size:13px;">🗑️ <span id="lblClassicClearAll">Clear All</span></button>
     </div>
@@ -1155,6 +1161,7 @@
       <label style="display:flex; gap:8px; align-items:center; margin-top:10px; font-weight:700;"><input type="checkbox" id="ceShowSub" checked style="width:16px; height:16px;"> <span id="ceLblSub">Include Subject line</span></label>
       <p class="hint" id="ceNote">Colours and the round badge picture come from the Classic tab.</p>
       <button id="cePrintBtn" type="button" style="margin-top:10px; width:100%; padding:12px; border:none; border-radius:14px; background:var(--pink); color:white; font-weight:800; cursor:pointer;">🖨️ Print</button>
+      <button id="a4_cePrintBtn" type="button" style="margin-top:10px; width:100%; padding:10px 12px; border:2px solid var(--line); border-radius:14px; background:#FCFAF6; color:var(--ink); font-weight:700; cursor:pointer; font-size:13px;">📄 <span id="a4_cePrintBtnTxt">A4 sheet PDF (exact size, for printing)</span></button>
     </div>
 
     <div id="tabSubjectLabels" style="display:none;">
@@ -1931,6 +1938,10 @@ const EXTRA_LABELS = [
   ['dNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
   ['pNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
   ['cNoLblTxt','No labels, centered text','Label නැතිව, දත්ත මැදට'],
+  ['a4_pdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
+  ['a4_p_pdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
+  ['a4_classicPdfEachBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
+  ['a4_cePrintBtnTxt','A4 sheet PDF (exact size, for printing)','A4 sheet PDF (හරියටම size එකෙන්, print කරන්න)'],
   ['ceTitle','Classic Empty','Classic හිස් tag'],
   ['ceHint','Blank Classic tags. The Name / Class / Subject lines are left empty so everyone can write them by pen. 12 tags fill one A4 page.','හිස් Classic tag. නම / ශ්‍රේණිය / විෂය ඉරි හිස්ව තියෙනවා, ඒ නිසා පෑනෙන් ලියාගන්න පුළුවන්. A4 පිටුවකට tag 12ක් අඩංගු වෙනවා.'],
   ['ceLblCount','Number of tags','Tag ගණන'],
@@ -2094,9 +2105,14 @@ let currentOrientation = 'portrait';
 // null = leave the browser's own page margin alone (every tab except
 // Grade Tag, which sets its own so tags can fill the page).
 let pageMarginMm = null;
+// true for tabs whose tags have a fixed physical size (cm): the page then uses whatever paper the
+// print dialog has (A4, Letter...) instead of forcing A4, which made browsers rescale the page
+// ("fit to paper") and so print the tags smaller than 9 x 4.5 cm.
+let pageSizeAuto = false;
 function applyPageStyle(){
   const m = pageMarginMm === null ? '' : ` margin: ${pageMarginMm}mm;`;
-  document.getElementById('pageOrientationStyle').textContent = `@page{ size: A4 ${currentOrientation};${m} }`;
+  const size = pageSizeAuto ? 'auto' : `A4 ${currentOrientation}`;
+  document.getElementById('pageOrientationStyle').textContent = `@page{ size: ${size};${m} }`;
 }
 function setPageOrientation(orientation){
   currentOrientation = orientation;
@@ -2295,7 +2311,7 @@ function renderSubjectLabelSheet(){
   sheet.className = 'sheet subject-label-sheet';
   sheet.style.gridTemplateColumns = '';
   sheet.style.maxWidth = '';
-  pageMarginMm = 4; applyPageStyle();   // slim margin so 3 x 6cm columns fit on A4
+  pageMarginMm = 4; pageSizeAuto = true; applyPageStyle();   // slim margin so 3 x 6cm columns fit on the page
   const items = [];
   state.subjectsMaster.forEach(name=>{
     if(!state.subjectLabelChecks[name]) return;
@@ -3967,7 +3983,7 @@ function showTab(tab){
   document.getElementById('tabSettingsBtn').classList.toggle('selected', tab === 'settings');
   if(tab === 'settings') renderSubjectManageList();
   if(tab === 'lang') renderLangTagList();
-  if(tab !== 'gradeTag' && tab !== 'collarTag' && tab !== 'fullPage'){ pageMarginMm = null; applyPageStyle(); }
+  if(tab !== 'gradeTag' && tab !== 'collarTag' && tab !== 'fullPage'){ pageMarginMm = null; pageSizeAuto = false; applyPageStyle(); }
   if(tab === 'design'){ state.activeTemplate = 'cute'; renderSheet(); }
   if(tab === 'preschool'){ state.activeTemplate = 'preschool'; renderSheet(); }
   if(tab === 'classic'){ state.activeTemplate = 'classic'; renderClassicSheet(); }
@@ -4142,7 +4158,7 @@ function renderClassicEmptySheet(){
         <div style="background:${c3};"></div>
       </div>
       <div class="classic-badge">${badge}</div>
-      <div class="classic-school" style="font-size:13px;">${school ? escapeHTML(school) : '&nbsp;'}</div>
+      <div class="classic-school" style="color:${c3};font-size:13px;">${school ? escapeHTML(school) : '&nbsp;'}</div>
       <div class="classic-fields">
         ${line(t.fName, true)}${line(t.fClass)}${showSub ? line(t.fSub) : ''}
       </div>
@@ -4173,7 +4189,7 @@ function applyTagSizeLayout(sheet, custom){
     sheet.style.maxWidth='none'; sheet.style.gridTemplateColumns='';
     // Custom-size tags: use a slim 5mm page margin so two 9cm-wide tags per row
     // and six 4.5cm rows (12 per A4 page) fit when printing.
-    pageMarginMm = 5; applyPageStyle();
+    pageMarginMm = 5; pageSizeAuto = true; applyPageStyle();
   } else { sheet.style.display=''; sheet.style.flexWrap=''; sheet.style.gap=''; }
 }
 // Screen preview only: if two tags per row don't fit the preview width, shrink the
@@ -4241,9 +4257,10 @@ function fitContentHeight(){
     const names = [...fields.querySelectorAll('.val')];
     for(let n=0; n<60 && (tag.scrollHeight - tag.clientHeight) > 1; n++){
       let any = false;
-      const sS = px(school); if(sS > 7){ school.style.fontSize = (sS - 0.5) + 'px'; any = true; }
+      // the school header is held at its size: only the lines shrink (school only as a last resort)
       lines.forEach(l=>{ const c = px(l); if(c > 7){ l.style.fontSize = (c - 0.5) + 'px'; any = true; } });
       names.forEach(v=>{ const c = px(v); if(c > 7){ v.style.fontSize = (c - 0.5) + 'px'; any = true; } });
+      if(!any){ const sS = px(school); if(sS > 7){ school.style.fontSize = (sS - 0.5) + 'px'; any = true; } }
       if(!any) break;
     }
   });
@@ -4418,6 +4435,71 @@ function escapeHTML(s){
 // each one in turn. This works in every browser (unlike the File System
 // Access folder-picker, which is Chrome/Edge only): every file just lands
 // in the browser's normal Downloads folder, named after the student.
+// A4 sheet as a real PDF: tags are placed at their exact size (e.g. 9 x 4.5 cm) on A4 pages.
+// Printing a PDF is device independent, unlike window.print() from a phone / in-app viewer
+// (those rescale the page to the paper, so the tags print at the wrong size).
+async function exportA4SheetPDF(btn){
+  if(typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined'){
+    alert(state.lang === 'si'
+      ? 'PDF හදන්න ඕන library load වෙලා නෑ. Internet connection එකක් ඇතුව මේ file එක browser එකේ open කරලා try කරන්න.'
+      : 'The PDF library did not load. Open this file in a browser with an internet connection and try again.');
+    return;
+  }
+  const sheet = document.getElementById('sheet');
+  const els = [...sheet.querySelectorAll('.tag:not(.excluded), .classic-tag:not(.excluded)')];
+  if(els.length === 0){ alert(state.lang === 'si' ? 'Save කරන්න tags නෑ.' : 'There is nothing to save yet.'); return; }
+  const prevZoom = sheet.style.zoom; sheet.style.zoom = '';       // measure at true size
+  const r0 = els[0].getBoundingClientRect();
+  const wmm = r0.width / 96 * 25.4, hmm = r0.height / 96 * 25.4;
+  const M = 5, PW = 210, PH = 297;
+  const cols = Math.floor((PW - 2*M + 0.01) / wmm), rows = Math.floor((PH - 2*M + 0.01) / hmm);
+  if(cols < 1 || rows < 1){
+    sheet.style.zoom = prevZoom;
+    alert(state.lang === 'si' ? 'මේ tag size එක A4 පිටුවට විශාලයි.' : 'This tag size is too big for an A4 page.');
+    return;
+  }
+  const perPage = cols * rows, x0 = (PW - cols * wmm) / 2, y0 = M;
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
+  const original = btn.innerHTML; btn.disabled = true;
+  try{
+    for(let i=0;i<els.length;i++){
+      btn.textContent = state.lang === 'si' ? `⏳ ${i+1}/${els.length}...` : `⏳ Making ${i+1}/${els.length}...`;
+      const el = els[i];
+      const controls = el.querySelectorAll('.tag-include-btn, .tag-lang-btn, .tag-subj-btn, .tag-img-btn');
+      controls.forEach(c=> c.style.visibility = 'hidden');
+      let canvas;
+      try{ canvas = await html2canvas(el, { scale: 3, backgroundColor: '#ffffff' }); }
+      finally{ controls.forEach(c=> c.style.visibility = ''); }
+      if(i > 0 && i % perPage === 0) pdf.addPage();
+      const pos = i % perPage, x = x0 + (pos % cols) * wmm, y = y0 + Math.floor(pos / cols) * hmm;
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, wmm, hmm);
+      // thin dashed cut guide around every tag
+      pdf.setLineWidth(0.15); pdf.setDrawColor(90); pdf.setLineDashPattern([1.2, 1.2], 0);
+      pdf.rect(x, y, wmm, hmm);
+      pdf.setLineDashPattern([], 0);
+    }
+    const blob = pdf.output('blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'Name Tags (A4 sheet).pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url), 4000);
+    let hint = btn.nextElementSibling;
+    if(!hint || !hint.classList.contains('a4-hint')){
+      hint = document.createElement('p'); hint.className = 'hint a4-hint'; btn.parentNode.insertBefore(hint, btn.nextSibling);
+    }
+    hint.style.display = 'block';
+    hint.textContent = (state.lang === 'si'
+      ? `✓ A4 PDF එක (tags ${els.length}, ${(wmm/10).toFixed(1)} × ${(hmm/10).toFixed(1)} cm, පිටුවකට ${perPage}ක්) Downloads folder එකට save උනා. PDF viewer එකෙන් "Actual size / 100%" දාලා print කරන්න.`
+      : `✓ Saved an A4 PDF (${els.length} tag(s) at ${(wmm/10).toFixed(1)} × ${(hmm/10).toFixed(1)} cm, ${perPage} per page). Print it from a PDF viewer at "Actual size / 100%".`);
+  } finally {
+    sheet.style.zoom = prevZoom; btn.disabled = false; btn.innerHTML = original;
+  }
+}
+['a4_pdfEachBtn','a4_p_pdfEachBtn','a4_classicPdfEachBtn','a4_cePrintBtn'].forEach(id=>{
+  document.getElementById(id).addEventListener('click', e=> exportA4SheetPDF(e.currentTarget));
+});
+
 function sanitizeFileName(name){
   const cleaned = (name || '').replace(/[\\/:*?"<>|]/g,'').trim();
   return cleaned || 'tag';
@@ -4957,7 +5039,7 @@ function renderClassicSheet(){
   applyTagSizeLayout(sheet, sizeInfo.custom);
   const fontFamilyOverride = s.customFontName ? `font-family:'${s.customFontName.replace(/['"<>]/g,'')}','Noto Sans Sinhala','Iskoola Pota','Yaldevi',sans-serif;` : '';
   const lineSize = Math.max(s.fontSize, 9);
-  const schoolSize = s.fontSize + 1;
+  const schoolSize = 16;   // school header is held at 16px - it does not follow the Text size slider
   let html = '';
   const crossProduct = namesList.length > 0 && subjectsList.length > 0;
   const perStudent = crossProduct ? subjectsList.length : 0;
@@ -4981,7 +5063,7 @@ function renderClassicSheet(){
         <div style="background:${c3};"></div>
       </div>
       <div class="classic-badge">${state.classicBadgeImage ? `<img src="${state.classicBadgeImage}">` : (state.customImage ? `<img src="${state.customImage}">` : classicPlaceholderBadge())}</div>
-      <div class="classic-school" style="font-size:${schoolSize}px;${fontFamilyOverride}">${escapeHTML(d.schoolForTag)}</div>
+      <div class="classic-school" style="color:${c3};font-size:${schoolSize}px;${fontFamilyOverride}">${escapeHTML(d.schoolForTag)}</div>
       <div class="classic-fields${(state.noLabels||{}).classic ? ' no-labels' : ''}">
         <div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${lbl(t.fName)}</span><span class="colon">:</span><span class="val name-val">${escapeHTML(d.nameForTag)}</span></div>
         <div class="classic-line" style="font-size:${lineSize}px;${fontFamilyOverride}"><span>${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>
