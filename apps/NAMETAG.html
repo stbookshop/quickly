@@ -789,6 +789,53 @@
     .student-break{ break-before:page; page-break-before:always; }
     .page-break-12{ break-before:auto; page-break-before:auto; }   /* pages fill naturally: 12 on A4, 10 on Letter */
   }
+
+/* Developer footer (screen only; the print CSS hides every footer) */
+.dev-footer{
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  padding:28px 16px 22px; text-align:center;
+  font-family:'Segoe UI','Noto Sans',system-ui,sans-serif;
+}
+.dev-line{
+  width:min(640px,90%); height:2px; border-radius:2px;
+  background:linear-gradient(90deg,transparent,#6366f1,#06b6d4,#ec4899,transparent);
+  background-size:200% 100%;
+  animation:devFlow 4s linear infinite;
+  box-shadow:0 0 12px rgba(99,102,241,.45);
+}
+.dev-label{ font-size:11px; letter-spacing:.35em; text-transform:uppercase; color:#000; font-weight:600; margin-top:6px; }
+.dev-name{
+  font-size:20px; font-weight:700; letter-spacing:.04em;
+  background:linear-gradient(90deg,#4f46e5,#06b6d4,#db2777,#4f46e5);
+  background-size:300% 100%;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  animation:devFlow 6s linear infinite;
+  transition:transform .3s ease, filter .3s ease; cursor:default;
+}
+.dev-name:hover{ transform:translateY(-2px) scale(1.03); filter:drop-shadow(0 4px 10px rgba(99,102,241,.4)); }
+.dev-copy{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#000; font-weight:600; }
+@keyframes devFlow{ to{ background-position:200% 0; } }
+@media (prefers-reduced-motion:reduce){ .dev-line,.dev-name{ animation:none; } }
+
+/* Desktop / tablet: the page itself stays put; the control panel and the preview each scroll on their own. */
+@media screen and (min-width:561px){
+  .layout{ height:var(--layout-h, auto); padding-bottom:12px; align-items:stretch; }
+  .layout > .panel{ height:100%; box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; }
+  .layout > .sheet-wrap{ height:100%; box-sizing:border-box; overflow:auto; overscroll-behavior:contain; }
+}
+
+/* Language and page-orientation buttons share one row (they wrap on narrow screens) */
+.header-btns{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 28px; margin-top:14px; }
+.header-btns .lang-toggle{ margin-top:0 !important; }
+
+/* Header: title on the left (smaller), language + orientation buttons on the right */
+header{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 28px;
+  max-width:1320px; margin:0 auto; padding:14px 20px 12px; text-align:left; box-sizing:border-box; }
+header .brand{ font-size:clamp(22px,2.6vw,30px); white-space:nowrap; }
+.header-right{ display:flex; flex-direction:column; align-items:flex-end; }
+.header-right .header-btns{ margin-top:0; justify-content:flex-end; }
+@media (max-width:700px){ header{ justify-content:center; text-align:center; } .header-right{ align-items:center; } .header-right .header-btns{ justify-content:center; } .header-right .hint{ text-align:center !important; } }
 </style>
 <style id="pageOrientationStyle">@page{ size: A4 portrait; }</style>
 </head>
@@ -796,7 +843,8 @@
 
 <header>
   <h1 class="brand" id="brandTitle">✨ Name Tag Maker ✨</h1>
-  <p id="brandSub">Fill once, print a full sheet</p>
+  <div class="header-right">
+  <div class="header-btns">
   <div class="lang-toggle">
     <button class="lang-btn selected" id="langSi" data-lang="si">සිංහල</button>
     <button class="lang-btn" id="langEn" data-lang="en">English</button>
@@ -805,7 +853,9 @@
     <button class="lang-btn selected page-orient-btn" id="orientPortraitBtn" data-orient="portrait">📄 Portrait</button>
     <button class="lang-btn page-orient-btn" id="orientLandscapeBtn" data-orient="landscape">🖼️ Landscape</button>
   </div>
-  <p class="hint" id="orientHint" style="margin-top:6px; text-align:center;">Applies to whichever "Print / Save as PDF" button you use next, on any tab.</p>
+  </div>
+  <p class="hint" id="orientHint" style="margin:6px 0 0; text-align:right;">Applies to whichever "Print / Save as PDF" button you use next, on any tab.</p>
+  </div>
 </header>
 
 <div class="tab-row-outer">
@@ -886,7 +936,12 @@
     <input type="text" id="school" value="Wimaladharma National School">
 
     <h2 style="margin-top:22px;" id="lblFontSize">Text size</h2>
+    <div style="font-size:12px; font-weight:700; margin:8px 0 2px;" id="lblFsName">Name</div>
     <div style="display:flex; align-items:center; gap:8px;"><button type="button" class="fs-step" id="fontSizeMinus">−</button><input type="range" id="fontSize" min="10" max="20" value="14" style="flex:1; min-width:0;"><button type="button" class="fs-step" id="fontSizePlus">+</button><span id="fontSizeVal" style="min-width:2.4em; text-align:right; font-weight:800;">14</span></div>
+    <div style="font-size:12px; font-weight:700; margin:8px 0 2px;" id="lblFsCls">Class</div>
+    <div style="display:flex; align-items:center; gap:8px;"><button type="button" class="fs-step" id="fontSizeClsMinus">−</button><input type="range" id="fontSizeCls" min="10" max="20" value="14" style="flex:1; min-width:0;"><button type="button" class="fs-step" id="fontSizeClsPlus">+</button><span id="fontSizeClsVal" style="min-width:2.4em; text-align:right; font-weight:800;">14</span></div>
+    <div style="font-size:12px; font-weight:700; margin:8px 0 2px;" id="lblFsSub">Subject</div>
+    <div style="display:flex; align-items:center; gap:8px;"><button type="button" class="fs-step" id="fontSizeSubMinus">−</button><input type="range" id="fontSizeSub" min="10" max="20" value="14" style="flex:1; min-width:0;"><button type="button" class="fs-step" id="fontSizeSubPlus">+</button><span id="fontSizeSubVal" style="min-width:2.4em; text-align:right; font-weight:800;">14</span></div>
 
     <label id="lblCustomFont" for="fontSelect">Sinhala font</label>
     <select id="fontSelect" style="width:100%; padding:10px 12px; border-radius:10px; border:2px solid var(--line); font-family:'Noto Sans Sinhala','Iskoola Pota','Yaldevi','Quicksand',sans-serif; font-size:14px; font-weight:600; color:var(--ink); background:#FCFAF6;">
@@ -1802,8 +1857,11 @@
   </div>
 </div>
 
-<footer style="text-align:center; padding:18px 20px 30px; font-weight:800; color:#6b6480; font-family:'Noto Sans Sinhala','Iskoola Pota','Yaldevi','Quicksand',sans-serif; font-size:13px;">
-  Design By Jeewan Madhusanka Kariyawasam
+<footer class="dev-footer">
+  <div class="dev-line"></div>
+  <span class="dev-label">Developed by</span>
+  <span class="dev-name">Jeewan Madhusanka Kariyawasam</span>
+  <span class="dev-copy">© 2026 &nbsp;•&nbsp; All Rights Reserved</span>
 </footer>
 
 <script>
@@ -1857,7 +1915,7 @@ let state = {
   p_customColor2: '#FFC1DC',
   activeTemplate: 'cute',
   byTemplate: {
-    cute: { count:8, fontSize:14, subColor:'', customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:true, pageBreakPerStudent:false, multiNamesTranslated:[] },
+    cute: { count:8, fontSize:14, fontSizeCls:14, fontSizeSub:14, subColor:'', customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:true, pageBreakPerStudent:false, multiNamesTranslated:[] },
     design2: { count:8, fontSize:14, customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:false, pageBreakPerStudent:false, multiNamesTranslated:[] },
     preschool: { count:8, fontSize:14, customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:false, pageBreakPerStudent:false, multiNamesTranslated:[] },
     classic: { count:8, fontSize:14, fontSizeCls:14, fontSizeSub:14, customFontName:'', subjectChecks:{}, tagLangOverrides:{}, tagIncluded:{}, tagShowSubject:{}, showSubject:true, pageBreakPerStudent:false, multiNamesTranslated:[] }
@@ -1965,7 +2023,7 @@ const i18n = {
     fName: 'Name:', fClass: 'Class:', fSec: 'Sec:', fSub: 'Subject:', fSchool: 'School:'
   },
   si: {
-    title: '✨ නාම ලේබල් නිර්මාපකයා ✨',
+    title: '✨ Name Tag Maker ✨',
     sub: 'එක් වරක් පුරවා, සම්පූර්ණ පත්‍රයක් මුද්‍රණය කරන්න',
     details: 'විස්තර',
     name: 'නම', cls: 'ශ්‍රේණිය', sec: 'අංශය', sub2: 'විෂයය', school: 'පාසල',
@@ -2085,7 +2143,6 @@ function applyExtraLabels(){
 function applyLanguage(){
   const t = i18n[state.lang];
   document.getElementById('brandTitle').textContent = t.title;
-  document.getElementById('brandSub').textContent = t.sub;
   document.getElementById('lblDetails').textContent = t.details;
   document.getElementById('lblName').textContent = t.name;
   document.getElementById('lblNameSi').textContent = t.nameSi;
@@ -2215,6 +2272,7 @@ function applyLanguage(){
   });
   document.getElementById('lblCount').textContent = t.count;
   document.getElementById('lblFontSize').textContent = t.fontSize;
+  { const _c = x => String(x).replace(/[:：]\s*$/,''); document.getElementById('lblFsName').textContent = _c(t.fName); document.getElementById('lblFsCls').textContent = _c(t.fClass); document.getElementById('lblFsSub').textContent = _c(t.fSub); }
   document.getElementById('lblCustomFont').textContent = t.customFont;
   document.getElementById('lblCName').textContent = t.name;
   document.getElementById('lblCNameSi').textContent = t.nameSi;
@@ -4485,14 +4543,14 @@ function alignLinesToName(){
 }
 const safeRun = fn => { try{ fn(); }catch(e){ /* fitting is cosmetic: never let it break the tags */ } };
 // Text size controls: +/- buttons and a live value readout next to each slider.
-['fontSize','p_fontSize','q_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{
+['fontSize','fontSizeCls','fontSizeSub','p_fontSize','q_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{
   const sl = document.getElementById(id);
   const step = d=>{ sl.value = Math.max(+sl.min, Math.min(+sl.max, (parseInt(sl.value)||14) + d)); sl.dispatchEvent(new Event('input',{bubbles:true})); };
   document.getElementById(id+'Minus').addEventListener('click', ()=>step(-1));
   document.getElementById(id+'Plus').addEventListener('click', ()=>step(1));
 });
 function syncFontLabels(){
-  ['fontSize','p_fontSize','q_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{ const l = document.getElementById(id+'Val'), sl = document.getElementById(id); if(l && sl) l.textContent = sl.value; });
+  ['fontSize','fontSizeCls','fontSizeSub','p_fontSize','q_fontSize','c_fontSize','c_fontSizeCls','c_fontSizeSub'].forEach(id=>{ const l = document.getElementById(id+'Val'), sl = document.getElementById(id); if(l && sl) l.textContent = sl.value; });
 }
 // Web fonts can arrive after the first render and change the text width: redraw the visible
 // tag sheet so the fitting is measured with the final fonts.
@@ -4544,6 +4602,7 @@ function renderCuteSheet(template){
     // unless a per-student break already falls on this tag.
     const is12Break = !isStudentBreak && i > 0 && i % 12 === 0;
     const breakClass = isStudentBreak ? ' student-break' : (is12Break ? ' page-break-12' : '');
+    const fsCls = Math.max(s.fontSizeCls || s.fontSize, 9), fsSub = Math.max(s.fontSizeSub || s.fontSize, 9);
     const _px = template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : '');
     const themeIdx = _px ? state[_px+'theme'] : state.theme;
     const patternVal = _px ? state[_px+'pattern'] : state.pattern;
@@ -4565,8 +4624,8 @@ function renderCuteSheet(template){
       ${imageForTag ? `<div class="tag-avatar"><img src="${imageForTag}" style="width:${Math.round(57*imgScale/100)}px;height:${Math.round(75*imgScale/100)}px;object-fit:cover;border-radius:8px;"></div>` : ''}
       <div class="tag-fields${(state.noLabels||{})[template] ? ' no-labels' : ''}" style="${imageForTag ? '' : 'padding-left:16px;'}font-size:${s.fontSize}px;${s.customFontName ? `font-family:'${s.customFontName.replace(/['"<>]/g,'')}','Noto Sans Sinhala','Iskoola Pota','Yaldevi',sans-serif;` : ''}">
         <div class="field"><span class="lbl">${lbl(t.fName)}</span><span class="colon">:</span><span class="val name-val">${escapeHTML(nameForTag)}</span></div>
-        ${template === 'design2' ? `<div class="field"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls === '___' ? '' : f.cls)}</span></div>` : (template !== 'preschool' ? `<div class="field"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>` : '')}
-        ${showSubForTag ? `<div class="field"><span class="lbl">${lbl(t.fSub)}</span><span class="colon">:</span><span class="val" style="font-weight:800;${(template==='cute' && s.subColor) ? `color:${s.subColor};-webkit-print-color-adjust:exact;print-color-adjust:exact;` : ''}">${escapeHTML(subForTag)}</span></div>` : ''}
+        ${template === 'design2' ? `<div class="field" style="font-size:${fsCls}px;"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls === '___' ? '' : f.cls)}</span></div>` : (template !== 'preschool' ? `<div class="field" style="font-size:${fsCls}px;"><span class="lbl">${lbl(t.fClass)}</span><span class="colon">:</span><span class="val">${escapeHTML(f.cls)} - ${escapeHTML(f.sec)}</span></div>` : '')}
+        ${showSubForTag ? `<div class="field" style="font-size:${fsSub}px;"><span class="lbl">${lbl(t.fSub)}</span><span class="colon">:</span><span class="val" style="font-weight:800;${(template==='cute' && s.subColor) ? `color:${s.subColor};-webkit-print-color-adjust:exact;print-color-adjust:exact;` : ''}">${escapeHTML(subForTag)}</span></div>` : ''}
         ${template === 'design2' ? '' : `<div class="field"><span class="lbl">${lbl(t.fSchool)}</span><span class="colon">:</span><span class="val school-val">${escapeHTML(schoolForTag)}</span></div>`}
       </div>
     </div>`;
@@ -4825,12 +4884,14 @@ document.getElementById('clearAllBtn').addEventListener('click', ()=>{
   document.getElementById('lblMultiNamesEn').style.display = 'none';
   document.getElementById('multiAutoFillNote').style.display = 'none';
   document.getElementById('fontSize').value = 14;
+  document.getElementById('fontSizeCls').value = 14;
+  document.getElementById('fontSizeSub').value = 14;
   document.getElementById('fontSelect').value = '';
   document.getElementById('customFont').style.display = 'none';
   document.getElementById('imgUpload').value = '';
   state.customImage = null;
   const s = state.byTemplate.cute;
-  s.fontSize = 14; s.subColor = '';
+  s.fontSize = 14; s.fontSizeCls = 14; s.fontSizeSub = 14; s.subColor = '';
   document.getElementById('subColor').value = '#3A3550';
   s.customFontName = '';
   s.subjectChecks = {};
@@ -5269,6 +5330,14 @@ document.getElementById('q_clearAllBtn').addEventListener('click', ()=>{
 
 document.getElementById('fontSize').addEventListener('input', (e)=>{
   state.byTemplate.cute.fontSize = parseInt(e.target.value);
+  renderSheet();
+});
+document.getElementById('fontSizeCls').addEventListener('input', (e)=>{
+  state.byTemplate.cute.fontSizeCls = parseInt(e.target.value);
+  renderSheet();
+});
+document.getElementById('fontSizeSub').addEventListener('input', (e)=>{
+  state.byTemplate.cute.fontSizeSub = parseInt(e.target.value);
   renderSheet();
 });
 
@@ -5802,6 +5871,22 @@ renderSheet();
     }
   }, 1000);
 })();
+
+// Fit the panel + preview row to the window so each column scrolls by itself (not on phones).
+function setLayoutHeight(){
+  const root = document.documentElement, lay = document.querySelector('.layout');
+  if(!lay) return;
+  if(window.innerWidth <= 560){ root.style.removeProperty('--layout-h'); return; }
+  const top = lay.getBoundingClientRect().top + window.scrollY;
+  root.style.setProperty('--layout-h', Math.max(380, window.innerHeight - top - 12) + 'px');
+}
+window.addEventListener('resize', setLayoutHeight);
+window.addEventListener('load', setLayoutHeight);
+if(window.ResizeObserver){
+  const ro = new ResizeObserver(setLayoutHeight);
+  [document.querySelector('header'), document.querySelector('.tab-row-outer')].forEach(el=>{ if(el) ro.observe(el); });
+}
+setLayoutHeight();
 </script>
 </body>
 </html>
