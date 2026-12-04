@@ -765,6 +765,8 @@
        past the printable width. */
     .sheet.filetag-sheet{ padding:0; gap:4mm; }
     .sheet.custom-size-sheet, .sheet.cut-sheet{ padding:0 !important; gap:0 !important; }
+    /* Small gap between neighbouring tags so each one can be cut out cleanly (keep in step with TAG_GAP_MM in the A4 PDF export). */
+    .sheet.cut-sheet{ gap:2mm !important; }
     .sheet{ zoom:1 !important; }
     /* Subject labels: exact 6x2cm boxes, no sheet padding, 2mm gaps, so three
        columns fit across A4 (3 x 6cm = 18cm) and 12 labels stay on one page. */
@@ -4635,14 +4637,14 @@ async function exportA4SheetPDF(btn){
   const prevZoom = sheet.style.zoom; sheet.style.zoom = '';       // measure at true size
   const r0 = els[0].getBoundingClientRect();
   const wmm = r0.width / 96 * 25.4, hmm = r0.height / 96 * 25.4;
-  const M = 5, PW = 210, PH = 297;
-  const cols = Math.floor((PW - 2*M + 0.01) / wmm), rows = Math.floor((PH - 2*M + 0.01) / hmm);
+  const M = 5, PW = 210, PH = 297, G = 2;   // G = gap between tags in mm (same as the print CSS)
+  const cols = Math.floor((PW - 2*M + G + 0.01) / (wmm + G)), rows = Math.floor((PH - 2*M + G + 0.01) / (hmm + G));
   if(cols < 1 || rows < 1){
     sheet.style.zoom = prevZoom;
     alert(state.lang === 'si' ? 'මේ tag size එක A4 පිටුවට විශාලයි.' : 'This tag size is too big for an A4 page.');
     return;
   }
-  const perPage = cols * rows, x0 = (PW - cols * wmm) / 2, y0 = M;
+  const perPage = cols * rows, x0 = (PW - (cols * wmm + (cols - 1) * G)) / 2, y0 = M;
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
   const original = btn.innerHTML; btn.disabled = true;
@@ -4656,7 +4658,7 @@ async function exportA4SheetPDF(btn){
       try{ canvas = await html2canvas(el, { scale: 3, backgroundColor: '#ffffff' }); }
       finally{ controls.forEach(c=> c.style.visibility = ''); }
       if(i > 0 && i % perPage === 0) pdf.addPage();
-      const pos = i % perPage, x = x0 + (pos % cols) * wmm, y = y0 + Math.floor(pos / cols) * hmm;
+      const pos = i % perPage, x = x0 + (pos % cols) * (wmm + G), y = y0 + Math.floor(pos / cols) * (hmm + G);
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, wmm, hmm);
       // thin dashed cut guide around every tag
       pdf.setLineWidth(0.15); pdf.setDrawColor(90); pdf.setLineDashPattern([1.2, 1.2], 0);
