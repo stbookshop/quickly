@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF Outline Printer</title>
+<meta name="claude:search" content="Upload a PDF worksheet or workbook and print it with the colourful cover, header banners and footer banners turned into black outline drawings to save ink. Adjustable header and footer height, line detail and thickness, page range. Like a colouring page maker for PDF pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2433;--muted:#667085;--line:#d9dde5;--accent:#2f6fed;--accent-t:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d222b;--text:#e8ecf3;--muted:#9aa4b5;--line:#323a48;--accent:#6c9bff;--accent-t:#0b1220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1d222b;--text:#e8ecf3;--muted:#9aa4b5;--line:#323a48;--accent:#6c9bff;--accent-t:#0b1220;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0 0 4px}
+p.sub{margin:0 0 16px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;color:var(--muted)}
+#drop.over{border-color:var(--accent);color:var(--text)}
+#drop b{color:var(--text)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--text);margin:0}
+input[type=range]{width:100%}
+input[type=number],select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer}
+#status{color:var(--muted);font-size:.9rem;margin-top:10px;min-height:1.3em}
+#stage{display:flex;flex-direction:column;align-items:center;gap:16px;background:var(--bg);border-radius:10px;padding:10px;overflow-x:auto}
+.pg{background:#fff;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.tip{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.hidden{display:none}
+@page{size:A4;margin:6mm}
+@media print{
+ body{background:#fff}
+ main>*:not(#printwrap){display:none!important}
+ main{padding:0;max-width:none}
+ #printwrap>.card:first-child,#status{display:none!important}
+ #printwrap .card{border:0;padding:0;margin:0;background:#fff}
+ #stage{background:none;padding:0;display:block;overflow:visible}
+ .pg{box-shadow:none;display:block;margin:0 auto;width:auto;max-width:100%;max-height:283mm;break-after:page;page-break-after:always}
+ .pg:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<main>
+ <h1>PDF Light Colour Printer</h1>
+ <p class="sub">Colourful covers, header banners and footer banners are printed in a light, faded colour. The worksheet content stays as it is, so you save ink.</p>
+
+ <div class="card">
+  <div id="drop" tabindex="0" role="button" aria-label="Choose a PDF"><b>Tap to choose a PDF</b> or drop it here</div>
+  <input id="file" type="file" accept="application/pdf" class="hidden">
+  <div id="status"></div>
+ </div>
+
+ <div id="printwrap" class="hidden">
+  <div class="card">
+   <div class="controls">
+    <div><label for="mode">Apply to</label>
+     <select id="mode">
+      <option value="banner">Header &amp; footer only</option>
+      <option value="full">Whole page</option>
+      <option value="orig">Original</option>
+     </select></div>
+    <input type="hidden" id="fx" value="light">
+    <div><label for="lt">Lightness: <span id="ltv">60</span>%</label><input id="lt" type="range" min="10" max="95" value="60"></div>
+    <div><label for="from">From page</label><input id="from" type="number" min="1" value="1"></div>
+    <div><label for="to">To page</label><input id="to" type="number" min="1" value="1"></div>
+    <div><label for="top">Header height: <span id="topv">7.5</span>%</label><input id="top" type="range" min="0" max="15" step="0.5" value="7.5"></div>
+    <div><label for="bot">Footer height: <span id="botv">5.6</span>%</label><input id="bot" type="range" min="0" max="15" step="0.1" value="5.6"></div>
+    <div><label for="gr">Colour</label><select id="gr"><option value="gray">Grey (black &amp; white)</option><option value="color">Original colours</option></select></div>
+    <div><label for="pw">Photo corner width: <span id="pwv">7.5</span>%</label><input id="pw" type="range" min="0" max="25" step="0.1" value="7.5"></div>
+    <div><label for="ph">Photo corner height: <span id="phv">10.8</span>%</label><input id="ph" type="range" min="0" max="25" step="0.1" value="10.8"></div>
+    <div class="hidden"><label for="thr">Detail: <span id="thrv">45</span></label><input id="thr" type="range" min="10" max="200" value="45"></div>
+    <div class="hidden"><label for="thick">Line thickness: <span id="thickv">0</span> (0 = thinnest)</label><input id="thick" type="range" min="0" max="3" value="0"></div>
+   </div>
+   <div class="row" style="flex-direction:column;gap:8px">
+    <label class="chk"><input type="checkbox" id="skip" checked> Remove the last page (advertisement page)</label>
+    <label class="chk"><input type="checkbox" id="auto" checked> Auto-detect header &amp; footer edges (keeps page content untouched)</label>
+    <label class="chk"><input type="checkbox" id="cover" checked> Page 1 is a cover: apply to the whole page</label>
+    <label class="chk"><input type="checkbox" id="clean"> Remove faint grey watermark in the middle (may touch light content)</label>
+   </div>
+   <div class="row"><button class="btn" id="reset">Reset</button></div>
+   <p class="tip">To print: use the artifact’s <b>Export → PDF</b> (every page comes out A4 sized), then print that PDF. If the header or footer cut is off, adjust the Header / Footer height sliders.</p>
+  </div>
+  <div class="card"><div id="stage"></div></div>
+ </div>
+</main>
+
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var drop=$('drop'),file=$('file'),status=$('status'),wrap=$('printwrap'),stage=$('stage');
+ var pages=[],timer=null,token=0,MAXP=40,TARGET_W=1240,totalN=0;
+ var DEF={thr:45,thick:0,top:7.5,bot:5.6,mode:'banner'};
+
+ if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+
+ function say(t){status.textContent=t}
+ drop.onclick=function(){file.click()};
+ drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+ ['dragenter','dragover'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove('over')})});
+ drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)load(f)});
+ file.onchange=function(){if(file.files[0])load(file.files[0])};
+
+ async function load(f){
+  if(!window.pdfjsLib){say('PDF engine could not load. Check your connection and reload.');return}
+  if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){say('Please choose a PDF file.');return}
+  var my=++token;
+  say('Reading PDF…');
+  try{
+   var buf=await f.arrayBuffer();
+   var doc=await pdfjsLib.getDocument({data:buf}).promise;
+   var n=Math.min(doc.numPages,MAXP);totalN=doc.numPages;
+   pages=[];stage.innerHTML='';
+   $('from').max=$('to').max=n;$('from').value=1;$('to').value=n;
+   wrap.classList.remove('hidden');
+   for(var i=1;i<=n;i++){
+    if(my!==token)return;
+    say('Rendering page '+i+' of '+n+'…');
+    var page=await doc.getPage(i);
+    var v1=page.getViewport({scale:1});
+    var vp=page.getViewport({scale:TARGET_W/v1.width});
+    var c=document.createElement('canvas');
+    c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+    var cx=c.getContext('2d',{willReadFrequently:true});
+    cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);
+    await page.render({canvasContext:cx,viewport:vp}).promise;
+    var d=cx.getImageData(0,0,c.width,c.height).data,g=new Uint8Array(c.width*c.height);
+    for(var a=0,b=0;a<d.length;a+=4,b++)g[b]=(0.299*d[a]+0.587*d[a+1]+0.114*d[a+2])|0;
+    var Wc=c.width,Hc=c.height,hx=Math.floor(Wc*0.88),fx2=Math.floor(Wc*0.80);
+    var rd=function(yy,xe){var o=yy*Wc;for(var xx=0;xx<xe;xx++){if(g[o+xx]<200)return true}return false};
+    var hdr=null,ftr=null,y=0;
+    while(y<Hc&&!rd(y,hx))y++;
+    while(y<Hc&&rd(y,hx))y++;
+    if(y>0&&y<Hc*0.12)hdr=y;
+    y=Hc-1;
+    while(y>=0&&!rd(y,fx2))y--;
+    while(y>=0&&rd(y,fx2))y--;
+    if(y+1>Hc*0.90&&y+1<Hc)ftr=y+1;
+    var out=document.createElement('canvas');out.className='pg';
+    pages.push({n:i,W:c.width,H:c.height,src:c,gray:g,out:out,hdr:hdr,ftr:ftr});
+    stage.appendChild(out);
+    drawPage(pages[pages.length-1]);
+    await new Promise(function(r){setTimeout(r,0)});
+   }
+   say(f.name+' · '+n+(doc.numPages>n?' of '+doc.numPages:'')+' pages');
+   drawAll();
+  }catch(err){say('Could not open that PDF.');console.error(err)}
+ }
+
+ function drawPage(p){
+  var from=+$('from').value||1,to=+$('to').value||9999;
+  if(p.n<from||p.n>to||($('skip').checked&&totalN>1&&p.n===totalN)){p.out.style.display='none';return}
+  p.out.style.display='';
+  var mode=$('mode').value,thr=+$('thr').value,thick=+$('thick').value;
+  var tH=Math.round(p.H*(+$('top').value)/100),bH=Math.round(p.H*(+$('bot').value)/100);
+  if($('auto').checked){if(p.hdr)tH=p.hdr+2;if(p.ftr)bH=p.H-p.ftr+2;}
+  var W=p.W,H=p.H,full=(mode==='full')||($('cover').checked&&p.n===from&&p.n===1&&mode!=='orig');
+  var octx=p.out.getContext('2d');
+  p.out.width=W;p.out.height=H;
+  if(mode==='orig'){octx.drawImage(p.src,0,0);return}
+  if($('fx').value==='light'){
+   var sd0=p.src.getContext('2d').getImageData(0,0,W,H).data,im0=octx.createImageData(W,H),o0=im0.data,gs=$('gr').value==='gray',f=1-(+$('lt').value)/100,cl=$('clean').checked,cW=Math.round(W*(+$('pw').value)/100),cH=Math.round(H*(+$('ph').value)/100);
+   for(var y3=0;y3<H;y3++){var inB0=full||y3<tH||y3>=H-bH,inRow=y3>=H-cH;for(var x3=0;x3<W;x3++){var inB3=inB0||(inRow&&x3>=W-cW);var i3=(y3*W+x3)*4;
+    for(var c3=0;c3<3;c3++){var v3=(inB3&&gs)?(0.299*sd0[i3]+0.587*sd0[i3+1]+0.114*sd0[i3+2]):sd0[i3+c3];
+     if(inB3)v3=255-(255-v3)*f;else if(cl&&sd0[i3]>226&&sd0[i3+1]>226&&sd0[i3+2]>226)v3=255;
+     o0[i3+c3]=v3;}
+    o0[i3+3]=255;}}
+   octx.putImageData(im0,0,0);return}
+  var ranges=full?[[0,H]]:[[0,tH],[H-bH,H]];
+  var gray=p.gray,edge=new Uint8Array(W*H),mg=new Float32Array(W*H),T2=thr*thr*4;
+  ranges.forEach(function(r){
+   var y0=Math.max(1,r[0]),y1=Math.min(H-1,r[1]);
+   for(var y=y0;y<y1;y++){
+    var row=y*W;
+    for(var x=1;x<W-1;x++){
+     var q=row+x;
+     var a=gray[q-W-1],b=gray[q-W],c=gray[q-W+1],d=gray[q-1],e=gray[q+1],f=gray[q+W-1],g=gray[q+W],h=gray[q+W+1];
+     var gx=(c+2*e+h)-(a+2*d+f),gy=(f+2*g+h)-(a+2*b+c);
+     var m=gx*gx+gy*gy;if(m>T2){edge[q]=1;mg[q]=m}
+    }
+   }
+  });
+  if(thick===0){var th=new Uint8Array(W*H);ranges.forEach(function(r){var y0=Math.max(1,r[0]),y1=Math.min(H-1,r[1]);for(var y=y0;y<y1;y++){for(var x=1;x<W-1;x++){var q=y*W+x;if(edge[q]){var m=mg[q];if((m>=mg[q-1]&&m>=mg[q+1])||(m>=mg[q-W]&&m>=mg[q+W]))th[q]=1;}}}});edge=th;}
+  for(var k=0;k<thick-1;k++){
+   var nx=new Uint8Array(edge);
+   ranges.forEach(function(r){
+    var y0=Math.max(1,r[0]),y1=Math.min(H-1,r[1]);
+    for(var y=y0;y<y1;y++){for(var x=1;x<W-1;x++){var q=y*W+x;
+     if(!edge[q]&&(edge[q-1]||edge[q+1]||edge[q-W]||edge[q+W]))nx[q]=1;}}
+   });
+   edge=nx;
+  }
+  var sd=p.src.getContext('2d').getImageData(0,0,W,H).data;
+  var img=octx.createImageData(W,H),o=img.data,clean=$('clean').checked;
+  for(var y2=0;y2<H;y2++){
+   var inB=full||y2<tH||y2>=H-bH;
+   for(var x2=0;x2<W;x2++){
+    var j=y2*W+x2,i=j*4;
+    if(inB){var v=edge[j]?20:255;o[i]=o[i+1]=o[i+2]=v}
+    else{
+     var r0=sd[i],g0=sd[i+1],b0=sd[i+2];
+     if(clean&&r0>226&&g0>226&&b0>226){r0=g0=b0=255}
+     o[i]=r0;o[i+1]=g0;o[i+2]=b0;
+    }
+    o[i+3]=255;
+   }
+  }
+  octx.putImageData(img,0,0);
+ }
+
+ function drawAll(){pages.forEach(drawPage)}
+ function later(){clearTimeout(timer);timer=setTimeout(drawAll,150)}
+ $('thr').oninput=function(){$('thrv').textContent=this.value;later()};
+ $('thick').oninput=function(){$('thickv').textContent=this.value;later()};
+ $('pw').oninput=function(){$('pwv').textContent=this.value;later()};
+ $('ph').oninput=function(){$('phv').textContent=this.value;later()};
+ $('lt').oninput=function(){$('ltv').textContent=this.value;later()};
+ $('top').oninput=function(){$('topv').textContent=this.value;later()};
+ $('bot').oninput=function(){$('botv').textContent=this.value;later()};
+ ['mode','fx','gr','auto','skip','from','to','cover','clean'].forEach(function(id){$(id).onchange=later});
+ $('reset').onclick=function(){
+  $('thr').value=DEF.thr;$('thrv').textContent=DEF.thr;
+  $('thick').value=DEF.thick;$('thickv').textContent=DEF.thick;
+  $('top').value=DEF.top;$('topv').textContent=DEF.top;
+  $('bot').value=DEF.bot;$('botv').textContent=DEF.bot;
+  $('mode').value=DEF.mode;$('fx').value='light';$('gr').value='gray';$('pw').value=7.5;$('pwv').textContent=7.5;$('ph').value=10.8;$('phv').textContent=10.8;$('lt').value=60;$('ltv').textContent=60;$('cover').checked=true;$('skip').checked=true;$('auto').checked=true;$('clean').checked=false;drawAll();
+ };
+})();
+</script>
+</body>
+</html>
