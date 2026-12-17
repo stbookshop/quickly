@@ -4080,6 +4080,7 @@ document.getElementById('gtPdfEachBtn').addEventListener('click', (e)=>{
 document.getElementById('gtClearBtn').addEventListener('click', ()=>{
   if(!confirm(state.lang === 'si' ? 'නම් ඔක්කොම clear කරන්නද?' : 'Clear all names on this tab?')) return;
   document.getElementById('gtNames').value = '';
+  ['gtGrade','gtClass'].forEach(id=>{ const e = document.getElementById(id); if(e) e.value = ''; });      // grade and class
   renderGradeTagSheet();
 });
 
@@ -5406,12 +5407,13 @@ document.getElementById('pdfEachBtn').addEventListener('click', (e)=>{
 });
 document.getElementById('clearAllBtn').addEventListener('click', ()=>{
   const msg = state.lang === 'si'
-    ? 'මේකෙන් Design tab එකේ දාපු සියලුම නම්, පාසල, photo සහ text clear වෙනවා. හරිද?'
-    : 'This will clear all names, school, photo and text on the Design tab. Continue?';
+    ? 'මේකෙන් Design tab එකේ දාපු සියලුම නම්, photo සහ text clear වෙනවා (පාසල ඒ විදිහමයි). හරිද?'
+    : 'This will clear all names, photo and text on the Design tab (the school stays). Continue?';
   if(!confirm(msg)) return;
-  ['name','nameSi','multiNames','multiNamesEn','school','schoolSi','customFont'].forEach(id=>{
+  ['name','nameSi','multiNames','multiNamesEn','customFont'].forEach(id=>{
     document.getElementById(id).value = '';
   });
+  ['cls','sec','sub'].forEach(id=>{ const e = document.getElementById(id); if(e) e.value = ''; });    // grade / section / subject
   document.getElementById('multiNamesEn').style.display = 'none';
   document.getElementById('lblMultiNamesEn').style.display = 'none';
   document.getElementById('multiAutoFillNote').style.display = 'none';
@@ -5685,10 +5687,10 @@ document.getElementById('p_pdfEachBtn').addEventListener('click', (e)=>{
 });
 document.getElementById('p_clearAllBtn').addEventListener('click', ()=>{
   const msg = state.lang === 'si'
-    ? 'මේකෙන් Pre School tab එකේ දාපු සියලුම නම්, පාසල සහ text clear වෙනවා. හරිද?'
-    : 'This will clear all names, preschool name and text on the Pre School tab. Continue?';
+    ? 'මේකෙන් Pre School tab එකේ දාපු සියලුම නම් සහ text clear වෙනවා (පාසල ඒ විදිහමයි). හරිද?'
+    : 'This will clear all names and text on the Pre School tab (the school stays). Continue?';
   if(!confirm(msg)) return;
-  ['p_name','p_nameSi','p_multiNames','p_multiNamesEn','p_school','p_schoolSi','p_customFont'].forEach(id=>{
+  ['p_name','p_nameSi','p_multiNames','p_multiNamesEn','p_customFont'].forEach(id=>{
     document.getElementById(id).value = '';
   });
   document.getElementById('p_multiNamesEn').style.display = 'none';
@@ -5834,10 +5836,10 @@ document.getElementById('q_pdfEachBtn').addEventListener('click', (e)=>{
 });
 document.getElementById('q_clearAllBtn').addEventListener('click', ()=>{
   const msg = state.lang === 'si'
-    ? 'මේකෙන් Design 2 tab එකේ දාපු සියලුම නම්, පාසල සහ text clear වෙනවා. හරිද?'
-    : 'This will clear all names, design2 name and text on the Design 2 tab. Continue?';
+    ? 'මේකෙන් Design 2 tab එකේ දාපු සියලුම නම් සහ text clear වෙනවා (පාසල ඒ විදිහමයි). හරිද?'
+    : 'This will clear all names and text on the Design 2 tab (the school stays). Continue?';
   if(!confirm(msg)) return;
-  ['q_name','q_nameSi','q_multiNames','q_multiNamesEn','q_school','q_schoolSi','q_customFont','q_cls'].forEach(id=>{
+  ['q_name','q_nameSi','q_multiNames','q_multiNamesEn','q_customFont','q_cls'].forEach(id=>{
     document.getElementById(id).value = '';
   });
   document.getElementById('q_multiNamesEn').style.display = 'none';
@@ -6198,12 +6200,13 @@ document.getElementById('classicPdfEachBtn').addEventListener('click', (e)=>{
 });
 document.getElementById('classicClearAllBtn').addEventListener('click', ()=>{
   const msg = state.lang === 'si'
-    ? 'මේකෙන් Classic tab එකේ දාපු සියලුම නම්, පාසල, photo සහ text clear වෙනවා. හරිද?'
-    : 'This will clear all names, school, photo and text on the Classic tab. Continue?';
+    ? 'මේකෙන් Classic tab එකේ දාපු සියලුම නම්, photo සහ text clear වෙනවා (පාසල ඒ විදිහමයි). හරිද?'
+    : 'This will clear all names, photo and text on the Classic tab (the school stays). Continue?';
   if(!confirm(msg)) return;
-  ['c_name','c_nameSi','c_multiNames','c_multiNamesEn','c_school','c_schoolSi','c_customFont'].forEach(id=>{
+  ['c_name','c_nameSi','c_multiNames','c_multiNamesEn','c_customFont'].forEach(id=>{
     document.getElementById(id).value = '';
   });
+  ['c_cls','c_sec','c_sub'].forEach(id=>{ const e = document.getElementById(id); if(e) e.value = ''; });    // grade / section / subject
   document.getElementById('c_multiNamesEn').style.display = 'none';
   document.getElementById('lblCMultiNamesEn').style.display = 'none';
   document.getElementById('c_multiAutoFillNote').style.display = 'none';
