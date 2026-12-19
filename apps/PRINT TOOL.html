@@ -99,6 +99,12 @@ select.field{cursor:pointer}
 .xy span{font-size:11px;font-weight:700;color:var(--muted);text-align:center}
 .ib.sq{padding:0;width:100%;min-width:0}
 .ib.tight{height:30px}
+.sidebar{scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}
+.scan-box{scrollbar-width:none;overflow-y:auto}.scan-box::-webkit-scrollbar{display:none}
+.sidebar.left{display:flex;flex-direction:column}
+.pin{position:sticky;bottom:0;margin-top:auto;z-index:6;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px 8px;flex-shrink:0}
+.tabs{gap:3px;padding:10px 8px}.tabs button{min-width:0;white-space:nowrap;padding:0 3px;font-size:11px}#tabBtnCard{flex:2.1}#tabBtnId{flex:.65}#tabBtnSettings{flex:1.3}.tabs button{overflow:hidden;text-overflow:clip}
+#cdInfo{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.7}#cdInfo b{color:var(--brand)}
 
 /* workspace */
 .workspace{background:var(--ws);overflow:auto;position:relative;min-width:0}
@@ -247,7 +253,7 @@ select.field{cursor:pointer}
 
   <!-- LEFT: SETTINGS -->
   <aside class="sidebar left">
-    <div class="tabs"><button id="tabBtnSettings" class="on">⚙️ Settings</button><button id="tabBtnImage">🎛️ Image</button></div>
+    <div class="tabs"><button id="tabBtnSettings" class="on">⚙️ Settings</button><button id="tabBtnImage">🎛️ Image</button><button id="tabBtnCard">💳 Insurance Card</button><button id="tabBtnId">🪪 ID</button></div>
     <div id="tabSettings">
     <div class="sec">
       <div class="sec-t">📁 ඡායාරූප · Images</div>
@@ -303,26 +309,6 @@ select.field{cursor:pointer}
       </div>
     </div>
 
-    <div class="sec">
-      <div class="sec-t">📤 Output</div>
-      <div class="row"><label class="l">Quality</label>
-        <select class="field" id="qualSel">
-          <option value="1.5">Standard (150 dpi)</option>
-          <option value="2" selected>High (200 dpi)</option>
-          <option value="3">Ultra (300 dpi · heavy)</option>
-        </select>
-      </div>
-      <div class="grid2" style="margin-bottom:8px">
-        <button class="btn small red" id="btnPDF2">📥 PDF</button>
-        <button class="btn small" id="btnPNG">🖼️ PNG</button>
-      </div>
-      <button class="btn small primary" id="btnPrint2">🖨️ Print කරන්න</button>
-    </div>
-
-    <div class="sec" style="border-bottom:0">
-      <button class="btn small danger" id="btnClear">🗑️ Clear All</button>
-    </div>
-    <div class="foot">Copyright © <span id="yr"></span> Jeewan Madhusanka Kariyawasam</div>
     </div>
     <div id="tabImage" style="display:none">
     <div class="insp-empty" id="inspEmpty">
@@ -419,6 +405,107 @@ select.field{cursor:pointer}
       </div>
     </div>
   </div>
+  <div id="tabCard" style="display:none">
+    <div class="sec">
+      <div class="sec-t">💳 Insurance Card · සැබෑ size</div>
+      <div class="row"><label class="l">Preset</label>
+        <select class="field" id="cdPreset">
+          <option value="85.6x54">Card · 85.6 × 54 mm</option>
+          <option value="90x55">Card · 90 × 55 mm</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </div>
+      <div class="xy"><span>W</span><input class="num" id="cdW" type="number" step="0.1" min="5" value="85.6"><span>H</span><input class="num" id="cdH" type="number" step="0.1" min="5" value="54"></div>
+      <div style="font-size:10.5px;color:var(--muted);margin:-2px 0 10px;line-height:1.6">mm වලින් · W = card එකේ පළල, H = card එකේ එක පැත්තක උස</div>
+      <div class="row"><label class="l">Image</label>
+        <select class="field" id="cdMode">
+          <option value="split">Front + Back වෙන් කරලා (card 2ක්)</option>
+          <option value="one">එක image එක card 1ක් ලෙස</option>
+        </select>
+      </div>
+      <div class="row" id="cdSplitRow"><label class="l" style="min-width:auto">Split %</label><input class="num" id="cdSplit" type="number" min="10" max="90" step="0.1" placeholder="auto" style="width:80px"><span style="font-size:10.5px;color:var(--muted)">හිස් = auto (front / back මැද)</span></div>
+      <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="cdRatio"> Image ratio තබාගන්න (W × H හරියටම නොවේ)</label>
+      <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="cdOutline" checked> Card වටේ කපන line එක (1px අළු)</label>
+      <div class="row"><label class="l" style="min-width:90px">Left margin cm</label><input class="num" id="cdLeft" type="number" min="0" max="15" step="0.1" value="1.5" style="width:80px"></div>
+      <div class="row"><label class="l" style="min-width:90px">Top margin cm</label><input class="num" id="cdTop" type="number" min="0" max="15" step="0.1" value="1.5" style="width:80px"></div>
+      <div class="grid2">
+        <div class="row"><label class="l" style="min-width:auto">Copies</label><input class="num" id="cdCopies" type="number" min="1" max="60" value="1"></div>
+        <div class="row"><label class="l" style="min-width:auto">Gap mm</label><input class="num" id="cdGap" type="number" min="0" max="30" step="0.5" value="3"></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Selected image</div>
+      <div id="cdInfo">Image එකක් page එකේ click කරලා select කරන්න.</div>
+      <button class="btn primary" id="cdApply">💳 Card size එකට හදන්න</button>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.7">Copies 1 ට වඩා දැම්මොත් page එකේ පෙළට (අවශ්‍ය නම් අලුත් page වලටත්) copies ඇතුළත් කරනවා. Print / PDF එකේදී size එක සැබෑ mm වලින්ම එනවා (Scale: 100%).</div>
+    </div>
+  </div>
+  <div id="tabId" style="display:none">
+    <div class="sec">
+      <div class="sec-t">🪪 ID card · auto detect</div>
+      <div class="drop" id="idDrop">
+        <big>🪪</big><span style="font-weight:600;font-size:12.5px">ID photos තෝරන්න</span><br>
+        <small>card එක විතරක් detect · කෙලින් · enhance · Ctrl+V ත් වැඩ</small>
+        <input type="file" id="idFile" accept="image/*" multiple>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">🔄 Rotate · select කළ card</div>
+      <div class="grid3">
+        <button class="ib sq" id="idRotL" title="Rotate left 90°">↺ 90°</button>
+        <button class="ib sq" id="idRotR" title="Rotate right 90° (R)">↻ 90°</button>
+        <button class="ib sq" id="idRot180" title="Rotate 180°">⟲ 180°</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-t">Card size · Enhance</div>
+      <div class="xy"><span>W</span><input class="num" id="idW" type="number" step="0.1" min="5" value="85.6"><span>H</span><input class="num" id="idH" type="number" step="0.1" min="5" value="54"></div>
+      <div style="font-size:10.5px;color:var(--muted);margin:-2px 0 10px">mm · ID card එකේ සැබෑ size (default 85.6 × 54)</div>
+      <div class="row"><label class="l">හැඩය</label>
+        <select class="field" id="idOri">
+          <option value="land">↔ Landscape (තිරස)</option>
+          <option value="port">↕ Portrait (සිරස)</option>
+        </select>
+      </div>
+      <div class="row"><label class="l">Enhance</label>
+        <select class="field" id="idMode">
+          <option value="color">🎨 පාට සහිත enhance</option>
+          <option value="white">🧼 සුදු background scan</option>
+          <option value="none">✂️ කෙලින් කරන්න පමණයි</option>
+        </select>
+      </div>
+      <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="idSharp" checked> Sharpen (අකුරු පැහැදිලි වෙනවා)</label>
+      <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="idOutline" checked> Card වටේ කපන line එක</label>
+      <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="idReview" checked> හැම card එකක්ම කොන් 4 බලලා confirm කරන්න (auto හොයාගත් කොන් ටික වැරදි නම් හදන්න)</label>
+      <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="idAsk" checked> Card එක auto හොයාගත්තේ නැත්නම් කොන් 4 අතින් අදින්න (ඉබේම open වෙනවා)</label>
+      <div class="row"><label class="l" style="min-width:90px">Left margin cm</label><input class="num" id="idLeft" type="number" min="0" max="15" step="0.1" value="1.5" style="width:80px"></div>
+      <div class="row"><label class="l" style="min-width:90px">Top margin cm</label><input class="num" id="idTop" type="number" min="0" max="15" step="0.1" value="1.5" style="width:80px"></div>
+      <div class="row"><label class="l" style="min-width:90px">Gap mm</label><input class="num" id="idGap" type="number" min="0" max="30" step="0.5" value="3" style="width:80px"></div>
+    </div>
+    <div class="sec" style="border-bottom:0">
+      <div class="sec-t">Selected images</div>
+      <button class="btn primary" id="idFixSel" style="margin-bottom:8px">🪪 Selected → ID fix කරන්න</button>
+      <button class="btn small" id="idManual" style="margin-bottom:8px">✋ Selected → කොන් 4 අතින් අදින්න</button>
+      <button class="btn small" id="idSizeSel">📐 Card size පමණක් set කරන්න</button>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.7">ID photos කිහිපයක් එකවර දැම්මොත් page එකේ හිස් තැනට card size එකෙන්ම පෙළට වැටෙනවා (පිටුව පිරුණොත් අලුත් page). Card එක auto හොයාගත්තේ නැත්නම්: image select කරලා Image tab → 📄 Document scan → හැඩය "🪪 ID card" තෝරලා කොන් අදින්න.</div>
+    </div>
+  </div>
+  <div class="pin" id="pinBar">
+    <div class="grid2" style="margin-bottom:6px">
+      <select class="field" id="qualSel" title="Output quality">
+        <option value="1.5">150 dpi · Standard</option>
+        <option value="2" selected>200 dpi · High</option>
+        <option value="3">300 dpi · Ultra</option>
+      </select>
+      <button class="btn small danger" id="btnClear">🗑️ Clear All</button>
+    </div>
+    <div class="grid3" style="margin-bottom:4px">
+      <button class="btn small red" id="btnPDF2">📥 PDF</button>
+      <button class="btn small" id="btnPNG">🖼️ PNG</button>
+      <button class="btn small primary" id="btnPrint2">🖨️ Print</button>
+    </div>
+    <div class="foot" style="padding:4px 0 0">Copyright © <span id="yr"></span> Jeewan Madhusanka Kariyawasam</div>
+  </div>
   </aside>
 
   <!-- CENTER -->
@@ -457,7 +544,7 @@ select.field{cursor:pointer}
 <div class="modal" id="scanModal">
   <div class="modal-box scan-box">
     <h3>📄 Document scan</h3>
-    <p style="margin-bottom:10px">රතු කොන් හතර කඩදාසියේ කොන් හතරට අදින්න (auto හොයාගත්තේ වැරදියි නම්). ඊට පස්සේ <b>Apply</b> ඔබන්න.</p>
+    <p style="margin-bottom:10px">රතු කොන් හතර කඩදාසියේ (ID card එකේ) කොන් හතරට අදින්න · 1 = උඩ-වම, 2 = උඩ-දකුණ, 3 = යට-දකුණ, 4 = යට-වම (auto හොයාගත්තේ වැරදියි නම්). ඊට පස්සේ <b>Apply</b> ඔබන්න.</p>
     <div class="scan-wrap"><canvas id="scanCanvas"></canvas></div>
     <div class="scan-row">
       <select class="field" id="scanMode" style="width:auto;min-width:210px">
@@ -469,7 +556,7 @@ select.field{cursor:pointer}
       <select class="field" id="scanAspect" style="width:auto;min-width:150px" title="Output paper හැඩය">
         <option value="auto">📐 හැඩය: Auto</option>
         <option value="a4p">📄 A4 සිරස (Portrait)</option>
-        <option value="a4l">🖼️ A4 තිරස (Landscape)</option>
+        <option value="a4l">🖼️ A4 තිරස (Landscape)</option><option value="id">🪪 ID card (W × H mm)</option>
       </select>
       <button class="btn small" id="scanAuto">🔍 Auto-detect</button>
       <button class="btn small" id="scanFull">⛶ සම්පූර්ණ ඡායාරූපය</button>
@@ -776,19 +863,20 @@ function selectMany(list){
 function updateInspectorGeometry(){
   if(!selectedItem)return;
   const b=visibleBox(selectedItem);
-  $('iX').value=fmtU(b.l);$('iY').value=fmtU(b.t);$('iW').value=fmtU(b.w);$('iH').value=fmtU(b.h);
+  $('iX').value=fmtU(b.l);$('iY').value=fmtU(b.t);$('iW').value=fmtU(b.w);$('iH').value=fmtU(b.h);updateCardInfo();
 }
-let hadSel=false;
+let hadSel=false,curTab='settings';
 function setTab(n){
+  curTab=n;$('tabCard').style.display=n==='card'?'block':'none';$('tabBtnCard').classList.toggle('on',n==='card');$('tabId').style.display=n==='id'?'block':'none';$('tabBtnId').classList.toggle('on',n==='id');
   $('tabSettings').style.display=n==='settings'?'block':'none';$('tabImage').style.display=n==='image'?'block':'none';
   $('tabBtnSettings').classList.toggle('on',n==='settings');$('tabBtnImage').classList.toggle('on',n==='image');
 }
-$('tabBtnSettings').onclick=()=>setTab('settings');$('tabBtnImage').onclick=()=>setTab('image');
+$('tabBtnSettings').onclick=()=>setTab('settings');$('tabBtnImage').onclick=()=>setTab('image');$('tabBtnCard').onclick=()=>setTab('card');$('tabBtnId').onclick=()=>setTab('id');
 function updateInspector(){
   const has=selectedItems.size>0;
   $('inspEmpty').style.display=has?'none':'block';$('inspBody').style.display=has?'block':'none';
-  if(has!==hadSel){hadSel=has;setTab(has?'image':'settings');}
-  updateStatus();
+  if(has!==hadSel){hadSel=has;if(curTab!=='card'&&curTab!=='id')setTab(has?'image':'settings');}
+  updateStatus();updateCardInfo();
   if(!has)return;
   const c=selectedItem,multi=selectedItems.size>1;
   $('selTitle').textContent=multi?`${selectedItems.size} images selected`:'Image';
@@ -1360,16 +1448,58 @@ function orderQuad(q){ /* → TL, TR, BR, BL */
   let tl=0,m=Infinity;s.forEach((p,i)=>{const v=p[0]+p[1];if(v<m){m=v;tl=i}});
   return [s[tl],s[(tl+1)%4],s[(tl+2)%4],s[(tl+3)%4]];
 }
-async function detectQuad(src){
+function trimBlank(im){
+  const sc=Math.min(1,300/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(8,Math.round(im.naturalWidth*sc)),h=Math.max(8,Math.round(im.naturalHeight*sc));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,w,h);
+  const d=ctx.getImageData(0,0,w,h).data,L=(x,y)=>{const i=(y*w+x)*4;return(d[i]*299+d[i+1]*587+d[i+2]*114)/1000};
+  let x0=0,y0=0,x1=w,y1=h;
+  const rowR=y=>{let mn=255,mx=0;for(let x=x0;x<x1;x++){const v=L(x,y);if(v<mn)mn=v;if(v>mx)mx=v}return mx-mn};
+  const colR=x=>{let mn=255,mx=0;for(let y=y0;y<y1;y++){const v=L(x,y);if(v<mn)mn=v;if(v>mx)mx=v}return mx-mn};
+  const my=Math.round(h*0.4),mx2=Math.round(w*0.4);
+  while(y0<my&&rowR(y0)<14)y0++;
+  while(h-y1<my&&y1-1>y0&&rowR(y1-1)<14)y1--;
+  while(x0<mx2&&colR(x0)<14)x0++;
+  while(w-x1<mx2&&x1-1>x0&&colR(x1-1)<14)x1--;
+  if(x1-x0<w*0.3||y1-y0<h*0.3)return[0,0,1,1];
+  return[x0/w,y0/h,x1/w,y1/h];
+}
+function solve3(A,b){const M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<3;c++){let p=c;for(let r=c+1;r<3;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const dv=M[c][c]||1e-9;for(let k=c;k<4;k++)M[c][k]/=dv;for(let r=0;r<3;r++){if(r===c)continue;const f=M[r][c];for(let k=c;k<4;k++)M[r][k]-=f*M[c][k]}}return[M[0][3],M[1][3],M[2][3]]}
+function bgDistMap(d,w,h){ /* colour distance from a plane fitted to the photo border (= the surface the card lies on) */
+  const N=w*h,bw=Math.max(2,Math.round(Math.min(w,h)*0.05)),idx=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x<bw||y<bw||x>=w-bw||y>=h-bw)idx.push(y*w+x);
+  let use=new Uint8Array(idx.length).fill(1),co=[[0,0,0],[0,0,0],[0,0,0]];
+  for(let it=0;it<3;it++){
+    for(let c=0;c<3;c++){
+      const A=[[0,0,0],[0,0,0],[0,0,0]],B=[0,0,0];
+      for(let j=0;j<idx.length;j++){if(!use[j])continue;const i=idx[j],x=(i%w)/w,y=((i/w)|0)/h,v=d[i*4+c],f=[1,x,y];
+        for(let a=0;a<3;a++){B[a]+=v*f[a];for(let b2=0;b2<3;b2++)A[a][b2]+=f[a]*f[b2]}}
+      co[c]=solve3(A,B);
+    }
+    const res=new Float32Array(idx.length);let sm=0,sq=0,n=0;
+    for(let j=0;j<idx.length;j++){const i=idx[j],x=(i%w)/w,y=((i/w)|0)/h;let e=0;
+      for(let c=0;c<3;c++){const r=d[i*4+c]-(co[c][0]+co[c][1]*x+co[c][2]*y);e+=r*r}
+      res[j]=Math.sqrt(e);if(use[j]){sm+=res[j];sq+=res[j]*res[j];n++}}
+    const mu=sm/Math.max(1,n),sd=Math.sqrt(Math.max(1e-6,sq/Math.max(1,n)-mu*mu));
+    for(let j=0;j<idx.length;j++)use[j]=res[j]<=mu+2*sd?1:0;
+  }
+  const out=new Float32Array(N);
+  for(let i=0;i<N;i++){const x=(i%w)/w,y=((i/w)|0)/h;let e=0;
+    for(let c=0;c<3;c++){const r=d[i*4+c]-(co[c][0]+co[c][1]*x+co[c][2]*y);e+=r*r}out[i]=Math.sqrt(e)}
+  return out;
+}
+async function detectQuad(src,hint){
   const im=typeof src==='string'?await loadImg(src):src;
   const sc=Math.min(1,360/Math.max(im.naturalWidth,im.naturalHeight));
-  const w=Math.max(8,Math.round(im.naturalWidth*sc)),h=Math.max(8,Math.round(im.naturalHeight*sc)),N=w*h;
+  let tx0=0,ty0=0,tx1=1,ty1=1;
+  if(hint){const T=trimBlank(im);tx0=T[0];ty0=T[1];tx1=T[2];ty1=T[3]}
+  const w=Math.max(8,Math.round(im.naturalWidth*sc*(tx1-tx0))),h=Math.max(8,Math.round(im.naturalHeight*sc*(ty1-ty0))),N=w*h;
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
-  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,w,h);
+  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,tx0*im.naturalWidth,ty0*im.naturalHeight,(tx1-tx0)*im.naturalWidth,(ty1-ty0)*im.naturalHeight,0,0,w,h);
   const d=ctx.getImageData(0,0,w,h).data;
   const lum=new Float32Array(N),warm=new Float32Array(N),sat=new Float32Array(N);
   for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];lum[i]=(r*299+g*587+b*114)/1000;warm[i]=r-b;sat[i]=Math.max(r,g,b)-Math.min(r,g,b)}
   const cues=[boxBlurF(warm,w,h,1),boxBlurF(lum,w,h,1),boxBlurF(sat,w,h,1)];
+  if(hint)cues.push(boxBlurF(bgDistMap(d,w,h),w,h,1));
   let best=null;
   const cueT=[];
   cues.forEach((v,ci)=>{
@@ -1392,7 +1522,7 @@ async function detectQuad(src){
       if(bgN<N*0.04)continue;
       let m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=bgF[i]?0:1;
       m=dilateM(erodeM(m,w,h,1),w,h,1);
-      const cc=largestCC(m,w,h);if(!cc||cc.cnt<N*0.1)continue;
+      const cc=largestCC(m,w,h);if(!cc||cc.cnt<N*(hint?0.03:0.1))continue;
       const inC=new Uint8Array(N);cc.pix.forEach(p=>inC[p]=1);
       /* boundary pixels (+ frame-touching) */
       const pts=[];for(const p of cc.pix){const x=p%w,y=(p/w)|0;
@@ -1400,7 +1530,7 @@ async function detectQuad(src){
       const hull=convexHull(pts);if(hull.length<4)continue;
       const hA=polyArea(hull),quad=reduceTo4(hull),qA=polyArea(quad);
       const areaFrac=qA/N,fit=qA/hA,fill=cc.cnt/hA;
-      if(areaFrac<0.12||areaFrac>0.985||fill<0.4)continue;
+      if(areaFrac<(hint?0.04:0.12)||areaFrac>0.985||fill<0.4)continue;
       /* how strongly does this cue separate the region from its surroundings? */
       const dil=bgF;
       let mi=0,ni=0,mo=0,no=0,sm=0,sq=0;
@@ -1408,13 +1538,14 @@ async function detectQuad(src){
       if(no<N*0.04)continue;
       const sd=Math.sqrt(Math.max(1e-6,sq/N-(sm/N)*(sm/N))),sepC=Math.abs(mi/ni-mo/no)/sd;
       const bigPen=areaFrac<=0.8?1:Math.max(0.1,(0.97-areaFrac)/0.17);
-      const score=Math.pow(fit,6)*Math.sqrt(Math.min(1,fill/0.7))*Math.min(sepC,3)*Math.pow(areaFrac,1.5)*bigPen;
+      let score=Math.pow(fit,6)*Math.sqrt(Math.min(1,fill/0.7))*Math.min(sepC,3)*Math.pow(areaFrac,hint?0.6:1.5)*bigPen;
+      if(hint){const qs=quadSides(orderQuad(quad).map(p=>[p[0]/w,p[1]/h]),w,h),rr=Math.max(qs.w/qs.h,qs.h/qs.w);score*=Math.exp(-Math.pow(Math.log(rr/hint),2)/(2*0.15*0.15))}
       if(!best||score>best.score){
         let iL=0,iW=0,iS=0,iN=0,oL=0,oW=0,oN=0;const hist=new Float64Array(256);
         for(let i=0;i<N;i++){if(inC[i]){iL+=lum[i];iW+=warm[i];iS+=sat[i];iN++;hist[Math.min(255,lum[i]|0)]++}else if(dil[i]){oL+=lum[i];oW+=warm[i];oN++}}
         let acc=0,med=0;for(let k=0;k<256;k++){acc+=hist[k];if(acc>=iN/2){med=k;break}}
         let near=0;for(let k=Math.max(0,med-22);k<=Math.min(255,med+22);k++)near+=hist[k];
-        best={score,quad:orderQuad(quad).map(p=>[p[0]/w,p[1]/h]),areaFrac,fit,
+        best={score,quad:orderQuad(quad).map(p=>[tx0+p[0]/w*(tx1-tx0),ty0+p[1]/h*(ty1-ty0)]),areaFrac,fit,
           sepLum:iN&&oN?iL/iN-oL/oN:0,sepWarm:iN&&oN?iW/iN-oW/oN:0,meanLum:iN?iL/iN:0,meanSat:iN?iS/iN:0,uniform:iN?near/iN:0,W:im.naturalWidth,H:im.naturalHeight};
       }
     }
@@ -1458,14 +1589,16 @@ function solveH(src,dst){ /* homography mapping dst→src (8 unknowns) */
   }
   return A.map(r=>r[n]);
 }
-async function warpQuad(srcUrl,qn,maxSide=2400){
+async function warpQuad(srcUrl,qn,maxSide=2400,fa=null){
   const im=await loadImg(srcUrl),SW=im.naturalWidth,SH=im.naturalHeight;
+  if(fa){const s0=quadSides(qn,SW,SH);if((fa>1)!==(s0.w>=s0.h))qn=[qn[1],qn[2],qn[3],qn[0]]}
   const sides=quadSides(qn,SW,SH);let W=sides.w,H=sides.h;
   const cutEdge=qn.some(p=>p[1]>0.985)||qn.some(p=>p[1]<0.015);
   const est=estimateAspect(sides.P,SW,SH);if(est&&est>0.3&&est<3.3){const r0=W/H;if(est/r0>0.6&&est/r0<1.7)H=W/est}
   const A4=Math.SQRT2;
   if(scanAspectVal==='auto'&&cutEdge&&W/H>0.55&&W/H<1.05)H=W*A4; /* paper runs off the photo → assume A4 portrait */
   else if(scanAspectVal==='a4p')H=W*A4;else if(scanAspectVal==='a4l')H=W/A4;else if(Math.abs(H/W-A4)/A4<0.08)H=W*A4;else if(Math.abs(W/H-A4)/A4<0.08)W=H*A4;
+  if(fa)H=W/fa;
   const k=Math.min(1,maxSide/Math.max(W,H));W=Math.max(16,Math.round(W*k));H=Math.max(16,Math.round(H*k));
   const sc=document.createElement('canvas');sc.width=SW;sc.height=SH;
   const sctx=sc.getContext('2d',{willReadFrequently:true});sctx.drawImage(im,0,0);
@@ -1513,10 +1646,10 @@ function enhanceDoc(img,W,H,mode){
     }
   }
 }
-async function scanItem(c,qn,mode){
+async function scanItem(c,qn,mode,fa,sharp){
   const base=baseId(c);
-  const {out,W,H}=await warpQuad(store[base].src,qn);
-  enhanceDoc(out,W,H,mode);
+  const {out,W,H}=await warpQuad(store[base].src,qn,2400,fa||null);
+  enhanceDoc(out,W,H,mode);if(sharp)sharpenImg(out,W,H,sharp);
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').putImageData(out,0,0);
   const nid='i'+(++idc);store[nid]={src:cv.toDataURL('image/jpeg',0.92),w:W,h:H};
   setProc(c,nid,'scan');
@@ -1562,13 +1695,15 @@ async function autoScan(c){
 let scanSt=null;
 async function openScan(c){
   const base=baseId(c);const im=await loadImg(store[base].src);
-  const cv=$('scanCanvas');const mw=Math.min(700,window.innerWidth*0.86),mh=Math.min(window.innerHeight*0.5,520);
+  const cv=$('scanCanvas');const mw=Math.min(700,window.innerWidth*0.86),mh=Math.max(120,Math.min(window.innerHeight-380,520));
   const s=Math.min(mw/im.naturalWidth,mh/im.naturalHeight);
   cv.width=Math.round(im.naturalWidth*s);cv.height=Math.round(im.naturalHeight*s);
   scanSt={c,im,quad:[[.08,.08],[.92,.08],[.92,.92],[.08,.92]],drag:-1};
-  $('scanMode').value=scanModeVal;$('scanModal').classList.add('show');drawScan();
+  $('scanMode').value=scanModeVal;$('scanModal').classList.add('show');
+  for(let k=0;k<8;k++){const bx=$('scanModal').querySelector('.modal-box'),ov=bx.scrollHeight-bx.clientHeight;if(ov<=1||cv.height<=110)break;const f=Math.max(0.5,(cv.height-ov-4)/cv.height);cv.width=Math.max(60,Math.round(cv.width*f));cv.height=Math.max(60,Math.round(cv.height*f))}
+  drawScan();
   busy('Paper එක හොයමින්…');
-  try{const q=await detectQuad(im);if(q){scanSt.quad=q.quad.map(p=>p.slice());}else toast('Auto-detect වුණේ නැහැ — කොන් අතින් අදින්න')}catch(e){console.error(e)}
+  try{const q=await detectQuad(im,scanAspectVal==='id'?Math.max(idAspect(),1/idAspect()):undefined);if(q){scanSt.quad=q.quad.map(p=>p.slice());}else toast('Auto-detect වුණේ නැහැ — කොන් අතින් අදින්න')}catch(e){console.error(e)}
   busyOff();drawScan();
 }
 function drawScan(){
@@ -1599,20 +1734,21 @@ $('scanMode').onchange=function(){scanModeVal=this.value};
 $('scanAspect').onchange=function(){scanAspectVal=this.value};
 $('scanAuto').onclick=async()=>{
   if(!scanSt)return;busy('Paper එක හොයමින්…');
-  try{const q=await detectQuad(scanSt.im);if(q)scanSt.quad=q.quad.map(p=>p.slice());else toast('Auto-detect වුණේ නැහැ')}catch(e){console.error(e)}
+  try{const q=await detectQuad(scanSt.im,$('scanAspect').value==='id'?Math.max(idAspect(),1/idAspect()):undefined);if(q)scanSt.quad=q.quad.map(p=>p.slice());else toast('Auto-detect වුණේ නැහැ')}catch(e){console.error(e)}
   busyOff();drawScan();
 };
 $('scanFull').onclick=()=>{if(scanSt){scanSt.quad=[[0,0],[1,0],[1,1],[0,1]];drawScan()}};
-$('scanCancel').onclick=()=>{$('scanModal').classList.remove('show');scanSt=null};
+$('scanCancel').onclick=()=>{$('scanModal').classList.remove('show');scanSt=null;idQueue.length=0};
 $('scanApply').onclick=async()=>{
   if(!scanSt)return;const{c,quad}=scanSt;scanModeVal=$('scanMode').value;scanAspectVal=$('scanAspect').value;
   $('scanModal').classList.remove('show');scanSt=null;
   busy('Scan කරමින්…');await sleep(40);
   try{
     if(c.classList.contains('crop-active'))exitCrop(c);
-    await scanItem(c,quad,scanModeVal);refitItem(c);toast('Document scan ✓','ok');commit();
+    await scanItem(c,quad,scanModeVal,scanAspectVal==='id'?idAspect():null,scanAspectVal==='id'?0.7:0);if(scanAspectVal==='id')idPlaceItem(c,'ok',c.parentElement);else refitItem(c);toast('Document scan ✓','ok');commit();
   }catch(err){console.error(err);toast('Scan කරන්න බැරි වුණා','err')}
   busyOff();updateInspector();
+  if(idQueue.length)idNextManual();
 };
 $('iScan').onclick=async()=>{
   const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');if(!list.length)return;
@@ -1862,6 +1998,246 @@ let dragDepth=0;
 document.addEventListener('drop',e=>{
   if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();addFiles(e.dataTransfer.files)}
 });
+
+/* ═════════════ Insurance Card tab ═════════════ */
+const CARD_PRESETS={'85.6x54':[85.6,54],'90x55':[90,55]};
+function cardTarget(c){
+  const wmm=Math.max(5,num($('cdW').value,85.6)),hmm=Math.max(5,num($('cdH').value,54));
+  const W=wmm*PX_MM;
+  if($('cdRatio').checked)return[W,W/visibleRatio(c)];
+  return[W,hmm*PX_MM];
+}
+async function findSplitPct(c){
+  const im=await loadImg(store[c.dataset.id].src);
+  const sc=Math.min(1,400/Math.max(im.naturalWidth,im.naturalHeight));
+  const W=Math.max(8,Math.round(im.naturalWidth*sc)),H=Math.max(8,Math.round(im.naturalHeight*sc));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,W,H);
+  const d=ctx.getImageData(0,0,W,H).data;
+  const mean=new Float32Array(H*3);
+  for(let y=0;y<H;y++){let r=0,g=0,b=0;for(let x=0;x<W;x++){const i=(y*W+x)*4;r+=d[i];g+=d[i+1];b+=d[i+2]}mean[y*3]=r/W;mean[y*3+1]=g/W;mean[y*3+2]=b/W}
+  let best=-1,by=Math.round(H/2);
+  for(let y=Math.round(H*0.3);y<=Math.round(H*0.7);y++){
+    /* back side starts with a white band; front side ends on the card's tinted background (low red) */
+    const cur=mean[y*3],prev=mean[y*3-3],df=cur-prev;
+    if(cur>=240&&prev<=233&&df>best){best=df;by=y}
+  }
+  return best>=8?by/H*100:50;
+}
+function updateCardInfo(){
+  const el=$('cdInfo');if(!el)return;
+  if(!selectedItem){el.textContent='Image එකක් page එකේ click කරලා select කරන්න.';return}
+  const b=visibleBox(selectedItem);
+  el.innerHTML='දැන් size: <b>'+r2(b.w/PX_MM)+' × '+r2(b.h/PX_MM)+' mm</b>'+(selectedItems.size>1?' · ('+selectedItems.size+' selected)':'');
+}
+$('cdPreset').onchange=function(){
+  const p=CARD_PRESETS[this.value];if(p){$('cdW').value=p[0];$('cdH').value=p[1]}
+};
+['cdW','cdH'].forEach(id=>$(id).addEventListener('input',()=>{
+  const k=num($('cdW').value)+'x'+num($('cdH').value);
+  $('cdPreset').value=CARD_PRESETS[k]?k:'custom';
+}));
+$('cdMode').onchange=function(){$('cdSplitRow').style.display=this.value==='split'?'flex':'none'};
+let cardBusy=false;
+$('cdApply').onclick=async()=>{
+  if(cardBusy)return;
+  const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');
+  if(!list.length){toast('පළමුව image එකක් select කරන්න');return}
+  cardBusy=true;
+  try{
+  list.forEach(c=>{if(c.classList.contains('crop-active'))exitCrop(c)});
+  if(layout!=='free'){layout='free';syncLayoutButtons()}
+  const copies=clamp(Math.round(num($('cdCopies').value,1)),1,60);
+  const gap=Math.max(0,num($('cdGap').value,3))*PX_MM;
+  const split=$('cdMode').value==='split';
+  const all=[];
+  if(split){
+    busy('Front / Back වෙන් කරමින්…');
+    const manual=parseFloat($('cdSplit').value);
+    const turn=(t,k)=>{for(let i=0;i<k;i++)t=[t[3],t[0],t[1],t[2]];return t};
+    for(const c of list){
+      const s=Number.isFinite(manual)?clamp(manual,10,90):await findSplitPct(c);
+      const k=(((+c.dataset.rot||0)/90)|0)%4;
+      const setCrop=(el,t)=>{t=turn(t,k);el.dataset.cT=t[0];el.dataset.cR=t[1];el.dataset.cB=t[2];el.dataset.cL=t[3]};
+      setCrop(c,[0,0,100-s,0]);
+      const backs=[duplicateItem(c)];setCrop(backs[0],[s,0,0,0]);
+      const fronts=[c];
+      for(let i=1;i<copies;i++){const f=duplicateItem(c);setCrop(f,[0,0,100-s,0]);fronts.push(f);const b=duplicateItem(backs[0]);setCrop(b,[s,0,0,0]);backs.push(b)}
+      for(let i=0;i<copies;i++){all.push(fronts[i],backs[i])}
+    }
+    busyOff();
+  }else list.forEach(c=>{all.push(c);for(let i=1;i<copies;i++)all.push(duplicateItem(c))});
+  if(all.length===1){
+    const c=all[0],pg=c.parentElement,[pw,ph]=pageSizePx(pg),[w,h]=cardTarget(c),b=visibleBox(c);
+    setBox(c,{l:clamp(b.l+b.w/2-w/2,0,Math.max(0,pw-w)),t:clamp(b.t+b.h/2-h/2,0,Math.max(0,ph-h)),w,h});
+  }else{
+    let pg=list[0].parentElement;let[pw,ph]=pageSizePx(pg);const m=pageMargin,top=Math.max(0,num($('cdTop').value,1.5))*UNITS.cm,left=Math.max(0,num($('cdLeft').value,1.5))*UNITS.cm;
+    let x=left,y=top,rowH=0;
+    all.forEach(c=>{
+      const[w,h]=cardTarget(c);
+      if(x>left&&x+w>pw-m+0.5){x=left;y+=rowH+gap;rowH=0}
+      if(y>top&&y+h>ph-m+0.5){pg=createPage(pg.parentElement.parentElement);[pw,ph]=pageSizePx(pg);x=left;y=top;rowH=0}
+      if(c.parentElement!==pg)pg.appendChild(c);
+      setBox(c,{l:x,t:y,w,h});
+      x+=w+gap;rowH=Math.max(rowH,h);
+    });
+  }
+  all.forEach(c=>{
+    if($('cdOutline').checked){c.dataset.borderW=1;c.dataset.borderColor='#9aa3b5'}
+    else if(c.dataset.borderColor==='#9aa3b5'){delete c.dataset.borderW;delete c.dataset.borderColor}
+    applyBorder(c);
+  });
+  selectMany(all);updateCounts();commit();
+  const f=all[0],fb=visibleBox(f);
+  toast('Card size ✓ '+r2(fb.w/PX_MM)+' × '+r2(fb.h/PX_MM)+' mm'+(all.length>1?' · '+all.length+' cards':''),'ok');
+  }catch(err){console.error(err);busyOff();toast('Card size කරන්න බැරි වුණා','err')}
+  cardBusy=false;
+};
+
+/* ═════════════ ID tab ═════════════ */
+function idDims(){let a=Math.max(5,num($('idW').value,85.6)),b=Math.max(5,num($('idH').value,54));const lo=Math.min(a,b),hi=Math.max(a,b);return $('idOri').value==='port'?[lo,hi]:[hi,lo]}
+function idAspect(){const[a,b]=idDims();return a/b}
+function sharpenImg(img,W,H,amt){
+  const d=img.data,N=W*H,ch=[new Float32Array(N),new Float32Array(N),new Float32Array(N)];
+  for(let i=0;i<N;i++){ch[0][i]=d[i*4];ch[1][i]=d[i*4+1];ch[2][i]=d[i*4+2]}
+  const bl=ch.map(a=>boxBlurF(a,W,H,2));
+  for(let i=0;i<N;i++)for(let k=0;k<3;k++){const v=ch[k][i]+amt*(ch[k][i]-bl[k][i]);d[i*4+k]=v<0?0:v>255?255:v}
+}
+async function idFix(c){
+  const m=store[baseId(c)];let q=null;
+  const ar=idAspect(),hint=Math.max(ar,1/ar);
+  try{q=await detectQuad(m.src,hint)}catch(e){console.error(e)}
+  let quad=null,res='manual';
+  if(q&&q.fit>=0.85&&q.areaFrac>=0.04&&quadSane(q)&&(Math.abs(q.sepLum)>=25||Math.abs(q.sepWarm)>=25)){
+    const s=quadSides(q.quad,q.W,q.H),r=Math.max(s.w/s.h,s.h/s.w);
+    if(r>=hint*0.8&&r<=hint*1.25){quad=q.quad;res='ok'}
+  }
+  if(!quad){const mr=Math.max(m.w/m.h,m.h/m.w);if(!$('idAsk').checked&&mr>=hint*0.9&&mr<=hint*1.12){quad=[[0,0],[1,0],[1,1],[0,1]];res='full'}}
+  if(quad)await scanItem(c,quad,$('idMode').value,idAspect(),$('idSharp').checked?0.7:0);
+  return res;
+}
+function idStyle(c){
+  if($('idOutline').checked){c.dataset.borderW=1;c.dataset.borderColor='#9aa3b5'}
+  else if(c.dataset.borderColor==='#9aa3b5'){delete c.dataset.borderW;delete c.dataset.borderColor}
+  applyBorder(c);
+}
+function idPlace(c,w,h,startPg){
+  const gap=Math.max(0,num($('idGap').value,3))*PX_MM,m=pageMargin,st=2*PX_MM,top=Math.max(0,num($('idTop').value,1.5))*UNITS.cm,left=Math.max(0,num($('idLeft').value,1.5))*UNITS.cm;
+  let pg=startPg;
+  if(!pg){const wr=wrappers();pg=wr.length?wr[wr.length-1].querySelector('.page'):createPage()}
+  for(let guard=0;guard<200;guard++){
+    const[pw,ph]=pageSizePx(pg);
+    if(w>pw-left-m||h>ph-top-m){pg.appendChild(c);setBox(c,{l:left,t:top,w,h});return}
+    const others=itemsOf(pg).filter(o=>o!==c).map(visibleBox);
+    for(let y=top;y+h<=ph-m+0.5;y+=st)for(let x=left;x+w<=pw-m+0.5;x+=st){
+      if(others.every(o=>x>=o.l+o.w+gap||x+w+gap<=o.l||y>=o.t+o.h+gap||y+h+gap<=o.t)){pg.appendChild(c);setBox(c,{l:x,t:y,w,h});return}
+    }
+    const wrap=pg.parentElement.parentElement,nx=wrap.nextElementSibling;
+    pg=(nx&&nx.classList.contains('page-wrapper'))?nx.querySelector('.page'):createPage(wrap);
+  }
+}
+function idPlaceItem(c,res,startPg){
+  let[wm,hm]=idDims();let w=wm*PX_MM,h=hm*PX_MM;
+  if(res==='manual')h=w/visibleRatio(c);
+  idStyle(c);idPlace(c,w,h,startPg);
+}
+function idSummary(n,full,manual){
+  let t='ID '+n+'ක් ✓';if(full)t+=' · '+full+'ක් මුළු image එකම ගත්තා';
+  if(manual)t+=' · '+manual+'ක් card එක හොයාගත්තේ නැහැ (Document scan → 🪪 ID card)';
+  toast(t,manual?'':'ok');
+}
+let idBusy=false,idQueue=[];
+function idNextManual(){
+  const c=idQueue.shift();if(!c)return;
+  scanAspectVal='id';$('scanAspect').value='id';
+  scanModeVal=$('idMode').value;
+  openScan(c);
+}
+async function idAddFiles(list){
+  if(idBusy)return;
+  const files=Array.from(list).filter(f=>f.type&&f.type.startsWith('image/'));
+  if(!files.length){toast('Image files හමුවුණේ නැහැ','err');return}
+  idBusy=true;deselect();
+  if(layout!=='free'){layout='free';syncLayoutButtons()}
+  busy('ID photos process වෙමින්…');const made=[],ml=[];let full=0,manual=0;
+  try{
+    for(let i=0;i<files.length;i++){
+      busySub(`${i+1} / ${files.length}`);
+      let m;try{m=await loadFile(files[i])}catch(err){console.warn(err);toast(files[i].name+' load කරන්න බැරි වුණා','err');continue}
+      const id='i'+(++idc);store[id]=m;
+      const c=makeItem(id);finishItem(c);
+      const r=await idFix(c);if(r==='full')full++;if(r==='manual')manual++;if((r==='manual'&&$('idAsk').checked)||$('idReview').checked)ml.push(c);
+      idPlaceItem(c,r,null);made.push(c);await nextFrame();
+    }
+  }catch(err){console.error(err);toast('ID process දෝෂයක්','err')}
+  busyOff();idBusy=false;
+  if(made.length){selectMany(made);updateCounts();commit();idSummary(made.length,full,manual);
+    const pg=made[made.length-1].parentElement;pg.parentElement.parentElement.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(ml.length){idQueue.push(...ml);idNextManual()}
+}
+$('idFile').addEventListener('change',function(){idAddFiles(this.files);this.value=''});
+$('idDrop').addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();$('idDrop').classList.remove('over');ws.classList.remove('drag-over');if(e.dataTransfer&&e.dataTransfer.files)idAddFiles(e.dataTransfer.files)});
+document.addEventListener('paste',e=>{
+  if(curTab!=='id'||isTyping(e.target))return;
+  const cd=e.clipboardData;if(!cd)return;
+  const files=Array.from(cd.files||[]).filter(f=>f.type&&f.type.startsWith('image/'));
+  if(files.length){e.preventDefault();e.stopImmediatePropagation();idAddFiles(files)}
+},true);
+$('idFixSel').onclick=async()=>{
+  if(idBusy)return;
+  const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');
+  if(!list.length){toast('පළමුව image එකක් select කරන්න');return}
+  idBusy=true;busy('ID fix කරමින්…');const ml=[];let full=0,manual=0;
+  try{
+    list.forEach(c=>{if(c.classList.contains('crop-active'))exitCrop(c)});
+    if(layout!=='free'){layout='free';syncLayoutButtons()}
+    for(let i=0;i<list.length;i++){
+      busySub(`${i+1} / ${list.length}`);const c=list[i];
+      const r=await idFix(c);if(r==='full')full++;if(r==='manual')manual++;if((r==='manual'&&$('idAsk').checked)||$('idReview').checked)ml.push(c);
+      idPlaceItem(c,r,c.parentElement);await nextFrame();
+    }
+  }catch(err){console.error(err);toast('ID process දෝෂයක්','err')}
+  busyOff();idBusy=false;selectMany(list);updateCounts();commit();idSummary(list.length,full,manual);
+  if(ml.length){idQueue.push(...ml);idNextManual()}
+};
+$('idSizeSel').onclick=()=>{
+  const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');
+  if(!list.length){toast('පළමුව image එකක් select කරන්න');return}
+  list.forEach(c=>{if(c.classList.contains('crop-active'))exitCrop(c)});
+  if(layout!=='free'){layout='free';syncLayoutButtons()}
+  list.forEach(c=>idPlaceItem(c,'ok',c.parentElement));
+  selectMany(list);updateCounts();commit();toast('Card size ✓','ok');
+};
+function idRotateAnchored(c,times,dir){ /* rotate but keep the card's top-left corner where it was (no jump upwards) */
+  const b0=visibleBox(c);
+  for(let i=0;i<times;i++)doRotate(c,dir);
+  const pg=c.parentElement,[pw,ph]=pageSizePx(pg),b=visibleBox(c);
+  const l=clamp(b0.l,0,Math.max(0,pw-b.w)),t=clamp(b0.t,0,Math.max(0,ph-b.h));
+  setBox(c,{l,t});
+  const hit=itemsOf(pg).filter(o=>o!==c).map(visibleBox).some(o=>!(l>=o.l+o.w||l+b.w<=o.l||t>=o.t+o.h||t+b.h<=o.t));
+  if(hit)idPlace(c,b.w,b.h,pg);
+}
+function idRotate(times,dir){
+  const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');
+  if(!list.length){toast('පළමුව image එකක් select කරන්න');return}
+  list.forEach(c=>idRotateAnchored(c,times,dir));
+  commit();
+}
+$('idManual').onclick=()=>{
+  const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');
+  if(!list.length){toast('පළමුව image එකක් select කරන්න');return}
+  idQueue.length=0;idQueue.push(...list);idNextManual();
+};
+$('idRotL').onclick=()=>idRotate(1,-1);
+$('idRotR').onclick=()=>idRotate(1,1);
+$('idRot180').onclick=()=>idRotate(2,1);
+$('idOri').onchange=function(){
+  const land=this.value==='land';
+  const list=[...selectedItems].filter(c=>c.dataset.locked!=='1');
+  if(!list.length)return;
+  list.forEach(c=>{const b=visibleBox(c);if((b.w>=b.h)!==land)idRotateAnchored(c,1,1)});
+  commit();
+};
 
 /* ═════════════ Pages ═════════════ */
 function addPage(){
