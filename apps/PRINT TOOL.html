@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ST Bookshop - Print Layout Studio</title>
+<title>ST - Print Layout Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -21,7 +21,7 @@
 html,body{height:100%}
 body{font-family:'Poppins','Noto Sans Sinhala',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13px;overflow:hidden}
 button,input,select{font-family:inherit;font-size:inherit;color:inherit}
-.app{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 28px;height:100vh}
+.app{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 28px 26px;height:100vh}
 .app.hide-left{--lw:0px}
 
 /* top bar */
@@ -99,8 +99,14 @@ select.field{cursor:pointer}
 .xy span{font-size:11px;font-weight:700;color:var(--muted);text-align:center}
 .ib.sq{padding:0;width:100%;min-width:0}
 .ib.tight{height:30px}
+.devbar{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px;background:#fdf6ee;border-top:1px solid #f0e4d4;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#3a3a46;font-weight:600;white-space:nowrap;overflow:hidden;padding:0 10px}
+.devbar .dv-n{font-size:11px;letter-spacing:.3px;text-transform:none;font-weight:700;background:linear-gradient(90deg,#4f46e5,#7c3aed,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.devbar .dv-r{letter-spacing:1.5px;font-weight:500}
+[data-theme="dark"] .devbar{background:#12151f;border-top-color:var(--line);color:#aeb6cc}
+@media print{.devbar{display:none!important}}
 .sidebar{scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}
 .scan-box{scrollbar-width:none;overflow-y:auto}.scan-box::-webkit-scrollbar{display:none}
+.drop{padding:8px 10px}.drop big{display:inline;font-size:16px;margin:0 6px 0 0}.drop small{font-size:10.5px}
 .sidebar.left{display:flex;flex-direction:column}
 .pin{position:sticky;bottom:0;margin-top:auto;z-index:6;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px 8px;flex-shrink:0}
 .tabs{gap:3px;padding:10px 8px}.tabs button{min-width:0;white-space:nowrap;padding:0 3px;font-size:11px}#tabBtnCard{flex:2.1}#tabBtnId{flex:.65}#tabBtnSettings{flex:1.3}.tabs button{overflow:hidden;text-overflow:clip}
@@ -218,7 +224,7 @@ select.field{cursor:pointer}
 
   <!-- TOP BAR -->
   <header class="topbar">
-    <div class="brand"><b>ST BOOKSHOP</b><span>Print Layout Studio</span></div>
+    <div class="brand"><b>ST</b><span>Print Layout Studio</span></div>
     <div class="tgroup">
       <button class="ib" id="btnLeft" title="Toggle settings panel">☰</button>
       <button class="ib" id="btnUndo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
@@ -263,31 +269,13 @@ select.field{cursor:pointer}
         <input type="file" id="imageInput" accept="image/*" multiple>
       </div>
       <div style="text-align:center"><span class="badge" id="imgCount" style="display:none">0 ඡායාරූප</span></div>
-      <label class="chk" style="margin-top:12px;padding:8px 10px;border:1px solid var(--brand);border-radius:9px;background:rgba(79,70,229,.07);font-weight:600" title="Dark screenshot → සුදු background + phone bars කපනවා. ඇදේට ගත් paper photo → කෙලින් කරලා scan කරනවා. සුදු report screenshot → paper එක විතරක් කපනවා"><input type="checkbox" id="optMaster"> ⚡ Screenshot auto-fix (සියල්ල ඉබේම)</label>
-      <label class="chk" style="margin-top:10px"><input type="checkbox" id="optOptimize" checked> Large photos optimize (max 4000px)</label>
-      <label class="chk" style="margin-top:8px"><input type="checkbox" id="optDarkFix"> 🌗 Dark screenshot → සුදු background (upload කරද්දී)</label>
-      <label class="chk" style="margin-top:8px"><input type="checkbox" id="optAutoCrop"> ✂️ Screenshot auto crop (upload කරද්දී)</label>
     </div>
 
     <div class="sec">
-      <div class="sec-t">📄 පිටුව · Page</div>
-      <div class="row"><label class="l">Size</label>
-        <select class="field" id="pageSize">
-          <option value="a4">A4 (210×297 mm)</option>
-          <option value="a3">A3 (297×420 mm)</option>
-          <option value="a5">A5 (148×210 mm)</option>
-          <option value="b5">B5 (176×250 mm)</option>
-          <option value="letter">Letter (8.5×11 in)</option>
-          <option value="legal">Legal (8.5×14 in)</option>
-        </select>
-      </div>
       <div class="row"><label class="l">Direction</label>
         <div class="seg"><button id="btnP" class="on">📄 Portrait</button><button id="btnL">🖼️ Landscape</button></div>
       </div>
-      <div class="row"><label class="l">Margin</label><input type="range" class="range" id="marginR" min="0" max="80" value="10"><span class="rv" id="marginVal">10px</span></div>
-      <div class="row"><label class="l">Gap</label><input type="range" class="range" id="gapR" min="0" max="60" value="4"><span class="rv" id="gapVal">4px</span></div>
     </div>
-
     <div class="sec">
       <div class="sec-t">📐 Layout Per Page</div>
       <div class="lay" id="layGrid"></div>
@@ -300,14 +288,30 @@ select.field{cursor:pointer}
       <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="swapGrid"> Rows / columns swap කරන්න</label>
       <button class="btn small" id="btnArrange">⚡ Re-arrange All</button>
     </div>
-
     <div class="sec">
-      <div class="sec-t">🗂️ Pages</div>
-      <div class="grid2">
-        <button class="btn small ok" id="btnAddPage">➕ Add Page</button>
-        <button class="btn small" id="btnDelPage">➖ Del Last</button>
-      </div>
+      <div class="sec-t">⚙️ Upload options</div>
+      <label class="chk" style="margin-bottom:10px;padding:8px 10px;border:1px solid var(--brand);border-radius:9px;background:rgba(79,70,229,.07);font-weight:600" title="Dark screenshot → සුදු background + phone bars කපනවා. ඇදේට ගත් paper photo → කෙලින් කරලා scan කරනවා. සුදු report screenshot → paper එක විතරක් කපනවා"><input type="checkbox" id="optMaster"> ⚡ Screenshot auto-fix (සියල්ල ඉබේම)</label>
+      <label class="chk" style="margin-top:0"><input type="checkbox" id="optOptimize" checked> Large photos optimize (max 4000px)</label>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="optDarkFix"> 🌗 Dark screenshot → සුදු background (upload කරද්දී)</label>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="optAutoCrop"> ✂️ Screenshot auto crop (upload කරද්දී)</label>
     </div>
+    <div class="sec">
+      <div class="sec-t">📄 පිටුව · Page</div>
+      <div class="row"><label class="l">Size</label>
+        <select class="field" id="pageSize">
+          <option value="a4">A4 (210×297 mm)</option>
+          <option value="a3">A3 (297×420 mm)</option>
+          <option value="a5">A5 (148×210 mm)</option>
+          <option value="b5">B5 (176×250 mm)</option>
+          <option value="letter">Letter (8.5×11 in)</option>
+          <option value="legal">Legal (8.5×14 in)</option>
+        </select>
+      </div>
+      <div class="row"><label class="l">Margin</label><input type="range" class="range" id="marginR" min="0" max="80" value="10"><span class="rv" id="marginVal">10px</span></div>
+      <div class="row"><label class="l">Gap</label><input type="range" class="range" id="gapR" min="0" max="60" value="4"><span class="rv" id="gapVal">4px</span></div>
+    </div>
+
+
 
     </div>
     <div id="tabImage" style="display:none">
@@ -445,7 +449,7 @@ select.field{cursor:pointer}
       <div class="sec-t">🪪 ID card · auto detect</div>
       <div class="drop" id="idDrop">
         <big>🪪</big><span style="font-weight:600;font-size:12.5px">ID photos තෝරන්න</span><br>
-        <small>card එක විතරක් detect · කෙලින් · enhance · Ctrl+V ත් වැඩ</small>
+        <small>auto detect · කෙලින් · enhance · Ctrl+V</small>
         <input type="file" id="idFile" accept="image/*" multiple>
       </div>
     </div>
@@ -492,6 +496,10 @@ select.field{cursor:pointer}
   </div>
   <div class="pin" id="pinBar">
     <div class="grid2" style="margin-bottom:6px">
+      <button class="btn small ok" id="btnAddPage">➕ Add Page</button>
+      <button class="btn small" id="btnDelPage">➖ Del Last</button>
+    </div>
+    <div class="grid2" style="margin-bottom:6px">
       <select class="field" id="qualSel" title="Output quality">
         <option value="1.5">150 dpi · Standard</option>
         <option value="2" selected>200 dpi · High</option>
@@ -504,7 +512,6 @@ select.field{cursor:pointer}
       <button class="btn small" id="btnPNG">🖼️ PNG</button>
       <button class="btn small primary" id="btnPrint2">🖨️ Print</button>
     </div>
-    <div class="foot" style="padding:4px 0 0">Copyright © <span id="yr"></span> Jeewan Madhusanka Kariyawasam</div>
   </div>
   </aside>
 
@@ -527,6 +534,7 @@ select.field{cursor:pointer}
     <div id="saveState">—</div>
     <div id="stRight"></div>
   </footer>
+  <footer class="devbar"><span>Developed by</span><span class="dv-n">Jeewan Madhusanka Kariyawasam</span><span class="dv-r">© <span id="yr"></span> All rights reserved</span></footer>
 </div>
 
 <div class="selbox" id="selBox"></div>
