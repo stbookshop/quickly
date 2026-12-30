@@ -2889,11 +2889,11 @@ function renderSubjectLabelSheet(){
   sheet.style.gridTemplateColumns = '';
   sheet.style.maxWidth = '';
   pageMarginMm = 4; pageSizeAuto = true; applyPageStyle();   // slim margin so 3 x 6cm columns fit on the page
-  const items = [];
+  const items = [], keys = [];
   state.subjectsMaster.forEach(name=>{
     if(!state.subjectLabelChecks[name]) return;
     const count = parseInt(state.subjectLabelCounts[name]) || 1;
-    for(let i=0;i<count;i++) items.push(name);
+    for(let i=0;i<count;i++){ items.push(name); keys.push((subjectDictRev[name] || name) + '#' + i); }
   });
   if(items.length === 0){
     sheet.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#8b849c; padding:30px 0;">${state.lang === 'si' ? 'Subject Labels tab එකේ subjects tick කරන්න.' : 'Tick some subjects on the Subject Labels tab.'}</p>`;
@@ -2912,7 +2912,7 @@ function renderSubjectLabelSheet(){
   sheet.innerHTML = items.map((name, idx) => {
     // Per-box EN/සිං toggle: if this box's language was flipped and a
     // translation exists in the subject dictionary, show that instead.
-    const override = state.subjectLabelLangOverrides[idx];
+    const override = state.subjectLabelLangOverrides[keys[idx]];
     let displayName = name;
     let hasTranslation = false;
     if(override === 'en' && subjectDictRev[name]){ displayName = subjectDictRev[name]; hasTranslation = true; }
@@ -2949,9 +2949,9 @@ function renderSubjectLabelSheet(){
     btn.addEventListener('click', ()=>{
       const idx = parseInt(btn.dataset.subjectLabelIdx);
       const name = items[idx];
-      const current = state.subjectLabelLangOverrides[idx];
+      const current = state.subjectLabelLangOverrides[keys[idx]];
       const isEnglishNow = current === 'en' ? true : (current === 'si' ? false : /^[A-Za-z0-9 .,'&()/-]+$/.test(name));
-      state.subjectLabelLangOverrides[idx] = isEnglishNow ? 'si' : 'en';
+      state.subjectLabelLangOverrides[keys[idx]] = isEnglishNow ? 'si' : 'en';
       renderSubjectLabelSheet();
     });
   });
@@ -4706,6 +4706,54 @@ function changeCopies(template, d){
   return true;
 }
 
+// A stable id for each line of "Multiple names", so editing a name keeps its language choice.
+const nameLineMemory = {};
+function nameLineId(template, nameIdx){
+  const p = template === 'classic' ? 'c_' : (template === 'preschool' ? 'p_' : (template === 'design2' ? 'q_' : ''));
+  const lines = document.getElementById(p+'multiNames').value.split('\n').map(x=>x.trim());
+  const m = nameLineMemory[template] || (nameLineMemory[template] = { lines:[], ids:[], next:0 });
+  if(m.lines.join('\n') !== lines.join('\n')){
+    const a = m.lines, b = lines, ids = new Array(b.length);
+    // longest run of unchanged lines, in order
+    const L = Array.from({length:a.length+1}, ()=>new Array(b.length+1).fill(0));
+    for(let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--)
+      L[i][j] = a[i] === b[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+    let i = 0, j = 0, gapA = [], gapB = [];
+    // lines edited between two unchanged ones keep their ids, in order
+    const closeGap = ()=>{ gapB.forEach((bj,k)=>{ if(k < gapA.length) ids[bj] = m.ids[gapA[k]]; }); gapA = []; gapB = []; };
+    while(i < a.length || j < b.length){
+      if(i < a.length && j < b.length && a[i] === b[j]){ closeGap(); ids[j++] = m.ids[i++]; }
+      else if(j >= b.length || (i < a.length && L[i+1][j] >= L[i][j+1])) gapA.push(i++);
+      else gapB.push(j++);
+    }
+    closeGap();
+    for(let k=0;k<b.length;k++) if(ids[k] === undefined) ids[k] = m.next++;
+    m.lines = b; m.ids = ids;
+  }
+  return m.ids.filter((id,k)=>lines[k])[nameIdx];
+}
+
+// Language choice belongs to the tag's content (name line + subject + copy no.), not its position on the sheet.
+function tagLangKey(template, i){
+  const s = state.byTemplate[template];
+  const names = getMultiNames(template);
+  const subs = (template === 'cute' || template === 'classic') ? getCheckedSubjects(template) : [];
+  const copies = s.copies || 1;
+  const bi = Math.floor(i / copies);
+  let name = '', sub = '', nth = i;
+  if(subs.length){
+    const si = names.length ? bi % subs.length : Math.min(bi, subs.length - 1);
+    if(names.length) name = nameLineId(template, Math.min(Math.floor(bi / subs.length), names.length - 1));
+    sub = subjectDictRev[subs[si]] || subs[si];
+    // copy number among tags of this same name and subject
+    nth = subs.slice(0, si).filter(x => x === subs[si]).length * copies + (i % copies);
+  } else if(names.length){
+    name = nameLineId(template, Math.min(bi, names.length - 1));
+    nth = i % copies;
+  }
+  return JSON.stringify([name, sub, nth]);
+}
+
 function renderLangTagList(){
   const template = state.activeTemplate;
   const s = state.byTemplate[template];
@@ -4713,7 +4761,7 @@ function renderLangTagList(){
   const total = getTotalTagCount(template);
   let html = '';
   for(let i=0;i<total;i++){
-    const current = s.tagLangOverrides[i] || state.lang;
+    const current = s.tagLangOverrides[tagLangKey(template, i)] || state.lang;
     html += `
     <div class="lang-tag-row">
       <span>Tag ${i+1}</span>
@@ -4727,7 +4775,7 @@ function renderLangTagList(){
   box.querySelectorAll('button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const idx = parseInt(btn.dataset.idx);
-      s.tagLangOverrides[idx] = btn.dataset.lang;
+      s.tagLangOverrides[tagLangKey(template, idx)] = btn.dataset.lang;
       renderLangTagList();
       renderSheet();
     });
@@ -4738,7 +4786,7 @@ document.getElementById('allEnBtn').addEventListener('click', ()=>{
   const template = state.activeTemplate;
   const s = state.byTemplate[template];
   const total = getTotalTagCount(template);
-  for(let i=0;i<total;i++) s.tagLangOverrides[i] = 'en';
+  for(let i=0;i<total;i++) s.tagLangOverrides[tagLangKey(template, i)] = 'en';
   renderLangTagList();
   renderSheet();
 });
@@ -4746,14 +4794,14 @@ document.getElementById('allSiBtn').addEventListener('click', ()=>{
   const template = state.activeTemplate;
   const s = state.byTemplate[template];
   const total = getTotalTagCount(template);
-  for(let i=0;i<total;i++) s.tagLangOverrides[i] = 'si';
+  for(let i=0;i<total;i++) s.tagLangOverrides[tagLangKey(template, i)] = 'si';
   renderLangTagList();
   renderSheet();
 });
 
 function computeTagData(template, i, f, namesList, subjectsList){
   const s = state.byTemplate[template];
-  const tagLang = s.tagLangOverrides[i] || state.lang;
+  const tagLang = s.tagLangOverrides[tagLangKey(template, i)] || state.lang;
   const t = i18n[tagLang];
   let rawName, rawSubject, nameIdx = null;
   const bi = Math.floor(i / (s.copies || 1));      // repeated copies of the same name / subject
@@ -5107,8 +5155,9 @@ function renderCuteSheet(template){
   sheet.querySelectorAll('.tag-lang-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const idx = parseInt(btn.dataset.idx);
-      const current = s.tagLangOverrides[idx] || state.lang;
-      s.tagLangOverrides[idx] = current === 'en' ? 'si' : 'en';
+      const key = tagLangKey(template, idx);
+      const current = s.tagLangOverrides[key] || state.lang;
+      s.tagLangOverrides[key] = current === 'en' ? 'si' : 'en';
       renderSheet();
     });
   });
@@ -6037,8 +6086,9 @@ function renderClassicSheet(){
   sheet.querySelectorAll('.tag-lang-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const idx = parseInt(btn.dataset.idx);
-      const current = s.tagLangOverrides[idx] || state.lang;
-      s.tagLangOverrides[idx] = current === 'en' ? 'si' : 'en';
+      const key = tagLangKey('classic', idx);
+      const current = s.tagLangOverrides[key] || state.lang;
+      s.tagLangOverrides[key] = current === 'en' ? 'si' : 'en';
       renderSheet();
     });
   });
